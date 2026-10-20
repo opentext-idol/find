@@ -106,7 +106,8 @@ public class IdolSecurity {
                 .contentSecurityPolicy(c -> c.policyDirectives("" +
                         "default-src 'self'; " +
                         // map tiles, document preview, custom templates, previewWhitelistUrls
-                        "img-src *; media-src *; frame-src *; " +
+                        // data: is for the thumbnails built by Dropzone when a logo is uploaded
+                        "img-src * data:; media-src * data:; frame-src *; " +
                         "frame-ancestors 'self'; " +
                         "script-src 'self' 'unsafe-eval'; " +
                         "style-src 'self' 'unsafe-inline'"))
