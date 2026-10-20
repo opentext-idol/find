@@ -83,6 +83,7 @@ module.exports = SettingsPage.extend({
                 FETCH_PORT_ERROR: i18n['settings.FETCH_PORT_ERROR'],
                 FETCH_SERVICE_PORT_ERROR: i18n['settings.FETCH_SERVICE_PORT_ERROR'],
                 INCORRECT_SERVER_TYPE: i18n['settings.INCORRECT_SERVER_TYPE'],
+                INVALID_CONFIGURATION: i18n['settings.INVALID_CONFIGURATION'],
                 INVALID_CONVERSATION_SYSTEM_NAME: i18n['settings.INVALID_CONVERSATION_SYSTEM_NAME'],
                 INVALID_SYSTEM_NAME: i18n['settings.INVALID_SYSTEM_NAME'],
                 INDEX_PORT_ERROR: i18n['settings.INDEX_PORT_ERROR'],

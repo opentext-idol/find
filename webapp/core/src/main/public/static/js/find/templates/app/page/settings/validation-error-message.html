@@ -3,7 +3,18 @@
     <ul>
         <% _.each(ctx.validation, function(result, component) { %>
         <% if(!result.valid) { %>
-        <li><strong><%-component%></strong>: <%-ctx.strings[result.data] || result.data%></li>
+        <%
+            // see com.hp.autonomy.frontend.configuration.server.ServerConfig - data can be IncorrectServerType or Validation
+            var data = result.data;
+            var key = _.isObject(data) ? data.validation : data;
+            var message = ctx.strings[key] || key;
+            // make a best effort attempt to support general i18n functions
+            // but really this just puts in friendlyNames, for INCORRECT_SERVER_TYPE
+            var detail = _.isObject(data)
+                ? _.filter(_.flatten(_.values(_.omit(data, 'validation'))), _.isString)
+                : [];
+        %>
+        <li><strong><%-component%></strong>: <%- _.isFunction(message) ? message(detail.join(', ')) : message %></li>
         <% } %>
         <% }); %>
     </ul>
