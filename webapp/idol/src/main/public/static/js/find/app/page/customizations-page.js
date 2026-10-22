@@ -22,16 +22,28 @@ const template = require('find/templates/app/page/customizations-page.html');
 // matches the AssetType enum on the server
 const ASSET_TYPES = {
     bigLogo: {
-        defaultImage: '/img/Find_Logo_lge.png',
+        defaultImage: '/img/logo_splash.png',
         height: 45,
         type: 'BIG_LOGO',
         width: 135
     },
     smallLogo: {
-        defaultImage: '/img/Find_Logo_sml.png',
+        defaultImage: '/img/logo_header.png',
         height: 22,
         type: 'SMALL_LOGO',
         width: 144
+    },
+    splashFooterLogo: {
+        defaultImage: '/img/logo_splash_footer.png',
+        height: 55,
+        type: 'SPLASH_FOOTER_LOGO',
+        width: 229
+    },
+    loginLogo: {
+        defaultImage: '/img/logo_login.png',
+        height: 55,
+        type: 'LOGIN_LOGO',
+        width: 229
     }
 };
 
@@ -54,7 +66,19 @@ module.exports = BasePage.extend({
                         description: i18n['customizations.smallLogo.description'],
                         imageClass: 'small-logo-background',
                         title: i18n['customizations.smallLogo'],
-                    }, ASSET_TYPES.smallLogo)
+                    }, ASSET_TYPES.smallLogo),
+                    _.extend({
+                        collection: options.splashFooterLogoCollection,
+                        description: i18n['customizations.splashFooterLogo.description'],
+                        imageClass: 'splash-footer-logo-background',
+                        title: i18n['customizations.splashFooterLogo'],
+                    }, ASSET_TYPES.splashFooterLogo),
+                    _.extend({
+                        collection: options.loginLogoCollection,
+                        description: i18n['customizations.loginLogo.description'],
+                        imageClass: 'login-logo-background',
+                        title: i18n['customizations.loginLogo'],
+                    }, ASSET_TYPES.loginLogo)
                 ]
             ];
 

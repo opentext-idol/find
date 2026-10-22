@@ -34,21 +34,18 @@
   }
 }
 
-.dropzone.big-logo-background {
-  background-color: @gray;
+.dropzone.big-logo-background, .big-logo-background,
+.dropzone.splash-footer-logo-background, .splash-footer-logo-background {
+  background-color: @pageBackgroundColour;
 }
 
-.dropzone.small-logo-background {
-  // need to duplicate this as we need the extra specificity
+.dropzone.small-logo-background, .small-logo-background {
   background-color: @hpeNavBarColour;
-  border-color: @hpeNavBarColour;
   color: @white;
-
-  .dz-preview.dz-image-preview {
-    background-color: @hpeNavBarColour;
-  }
 }
 
-.small-logo-background {
-  background-color: @hpeNavBarColour;
+.dropzone.login-logo-background, .login-logo-background {
+  background-color: @loginPanelColour;
+  color: @white;
 }
+

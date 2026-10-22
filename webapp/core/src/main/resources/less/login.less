@@ -12,6 +12,8 @@
  * information contained herein is subject to change without notice.
  */
 //
+@import (less) './components/variables.less';
+//
 @import (less) '@{compilationResourcesPath}/lib/bootstrap/less/variables.less';
 @import (less) '@{compilationResourcesPath}/lib/bootstrap/less/mixins.less';
 @import (less) '@{compilationResourcesPath}/lib/bootstrap/less/normalize.less';
@@ -43,7 +45,7 @@ body {
 .login-banner {
   height: 55px;
   width: 229px;
-  background: url('@{staticResourcesPath}/img/org_logo_dark.png');
+  background: url('@{publicApiPath}/customization/logo/LOGIN_LOGO/current');
 }
 
 .login-form-control {

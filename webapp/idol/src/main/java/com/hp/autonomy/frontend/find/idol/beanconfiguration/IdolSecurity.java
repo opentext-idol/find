@@ -24,6 +24,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.ObjectPostProcessor;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
@@ -93,6 +94,8 @@ public class IdolSecurity {
             ).authorizeHttpRequests(a -> a
                 .requestMatchers(FindController.APP_PATH + "/**").hasAnyRole(FindRole.USER.name())
                 .requestMatchers(FindController.CONFIG_PATH).hasRole(FindRole.CONFIG.name())
+                // reading custom logos is public because they can be used on the login page
+                .requestMatchers(HttpMethod.GET, "/api/public/customization/logo/*/current").permitAll()
                 .requestMatchers("/api/public/**").hasRole(FindRole.USER.name())
                 .requestMatchers("/api/bi/**").hasRole(FindRole.BI.name())
                 .requestMatchers("/api/admin/config/**").hasAnyRole(FindRole.ADMIN.name(), FindRole.CONFIG.name())

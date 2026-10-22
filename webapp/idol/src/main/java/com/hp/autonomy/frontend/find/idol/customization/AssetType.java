@@ -20,8 +20,10 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public enum AssetType {
-    BIG_LOGO("big-logo", "/static/img/Find_Logo_lge.png"),
-    SMALL_LOGO("small-logo", "/static/img/Find_Logo_sml.png");
+    BIG_LOGO("big-logo", "/static/img/logo_splash.png"),
+    SMALL_LOGO("small-logo", "/static/img/logo_header.png"),
+    SPLASH_FOOTER_LOGO("splash-footer-logo", "/static/img/logo_splash_footer.png"),
+    LOGIN_LOGO("login-logo", "/static/img/logo_login.png");
 
     private final String directory;
     private final String defaultValue;

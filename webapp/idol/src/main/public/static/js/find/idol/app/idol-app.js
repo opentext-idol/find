@@ -66,6 +66,18 @@ module.exports = BaseApp.extend({
                     options: {
                         type: CustomizationsPage.AssetTypes.smallLogo.type
                     }
+                },
+                splashFooterLogoCollection: {
+                    Constructor: AssetCollection,
+                    options: {
+                        type: CustomizationsPage.AssetTypes.splashFooterLogo.type
+                    }
+                },
+                loginLogoCollection: {
+                    Constructor: AssetCollection,
+                    options: {
+                        type: CustomizationsPage.AssetTypes.loginLogo.type
+                    }
                 }
             }, modelData);
 
@@ -143,7 +155,12 @@ module.exports = BaseApp.extend({
                     customizations: {
                         Constructor: CustomizationsPage,
                         icon: 'hp-icon hp-fw hp-view',
-                        models: ['bigLogoCollection', 'smallLogoCollection'],
+                        models: [
+                            'bigLogoCollection',
+                            'smallLogoCollection',
+                            'splashFooterLogoCollection',
+                            'loginLogoCollection'
+                        ],
                         navigation: 'dropdown',
                         title: i18n['app.customizations'],
                         order: dashboardCount + 3
