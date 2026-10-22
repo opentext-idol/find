@@ -46,7 +46,7 @@ module.exports = QueryManipulationWidget.extend({
             QueryManipulationWidget.prototype.render.apply(this);
 
             this.enableView.render();
-            var $validateButtonParent = this.$('.typeahead-mode').parent();
+            const $validateButtonParent = this.$('button[name=validate]').parent();
             $validateButtonParent.before(this.enableView.el);
 
             $validateButtonParent.before(this.extensionsTemplate({
