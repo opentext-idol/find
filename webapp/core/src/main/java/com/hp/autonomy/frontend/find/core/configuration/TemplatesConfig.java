@@ -13,7 +13,6 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 import tools.jackson.databind.annotation.JsonPOJOBuilder;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -23,26 +22,29 @@ import java.util.stream.Stream;
 @Builder(toBuilder = true)
 @JsonDeserialize(builder = TemplatesConfig.TemplatesConfigBuilder.class)
 public class TemplatesConfig extends AbstractConfig<TemplatesConfig> {
+    // Fields must be Collection, not List: ConfigurationUtils.defaultMerge looks up builder setters by the
+    // field type and its direct interfaces, and since Java 21 List's direct interface is SequencedCollection,
+    // so the @Singular builder's Collection setters are never found and merge() drops every template.
     @Singular("searchResultTemplate")
-    private final List<Template> searchResult;
+    private final Collection<Template> searchResult;
 
     @Singular("promotionTemplate")
-    private final List<Template> promotion;
+    private final Collection<Template> promotion;
 
     @Singular("previewPanelTemplate")
-    private final List<Template> previewPanel;
+    private final Collection<Template> previewPanel;
 
     @Singular("documentFactsTemplate")
-    private final List<Template> documentFacts;
+    private final Collection<Template> documentFacts;
 
     @Singular("entitySearchTemplate")
-    private final List<Template> entitySearch;
+    private final Collection<Template> entitySearch;
 
     @Singular("entityFactsTemplate")
-    private final List<Template> entityFacts;
+    private final Collection<Template> entityFacts;
 
     @Singular("entityFactsDetailTemplate")
-    private final List<Template> entityFactsDetail;
+    private final Collection<Template> entityFactsDetail;
 
     @Override
     public TemplatesConfig merge(final TemplatesConfig other) {

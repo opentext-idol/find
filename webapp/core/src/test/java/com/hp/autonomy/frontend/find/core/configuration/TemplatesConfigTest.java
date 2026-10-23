@@ -89,12 +89,14 @@ public class TemplatesConfigTest extends ConfigurationComponentTest<TemplatesCon
 
     @Override
     protected void validateParsedComponent(final ObjectContent<TemplatesConfig> objectContent) {
-        assertThat(objectContent.getObject().getSearchResult().get(0).getFile(), is("sometemplate.tmpl"));
-        assertThat(objectContent.getObject().getSearchResult().get(0).getTriggers().get(0).getField(), is("some_idol_field"));
-        assertThat(objectContent.getObject().getSearchResult().get(0).getTriggers().get(0).getValues(), hasItem("some_value"));
-        assertThat(objectContent.getObject().getPreviewPanel().get(0).getFile(), is("sometemplate.tmpl"));
-        assertThat(objectContent.getObject().getPreviewPanel().get(0).getTriggers().get(0).getField(), is("some_idol_field"));
-        assertThat(objectContent.getObject().getPreviewPanel().get(0).getTriggers().get(0).getValues(), hasItem("some_value"));
+        final Template searchResult = objectContent.getObject().getSearchResult().iterator().next();
+        assertThat(searchResult.getFile(), is("sometemplate.tmpl"));
+        assertThat(searchResult.getTriggers().get(0).getField(), is("some_idol_field"));
+        assertThat(searchResult.getTriggers().get(0).getValues(), hasItem("some_value"));
+        final Template previewPanel = objectContent.getObject().getPreviewPanel().iterator().next();
+        assertThat(previewPanel.getFile(), is("sometemplate.tmpl"));
+        assertThat(previewPanel.getTriggers().get(0).getField(), is("some_idol_field"));
+        assertThat(previewPanel.getTriggers().get(0).getValues(), hasItem("some_value"));
     }
 
     @Override
