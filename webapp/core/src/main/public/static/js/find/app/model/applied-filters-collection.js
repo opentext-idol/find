@@ -214,7 +214,8 @@ module.exports = Backbone.Collection.extend({
         },
 
         allIndexesSelected: function() {
-            return this.indexesCollection.length === this.selectedIndexesCollection.length;
+            return this.indexesCollection.length === this.selectedIndexesCollection.length
+                    && this.selectedIndexesCollection.length > 0;
         },
 
         updateDatabases: function() {

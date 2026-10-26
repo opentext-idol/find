@@ -572,10 +572,9 @@ module.exports = BasePage.extend({
 
                     // respect database selection from nav; this is a function for later evaluation because nav events
                     // can come through delayed
-                    const allIndexes = selectInitialIndexes(this.indexesCollection);
                     this.delayedGetIndexes = savedSearchModel.id ? selectInitialIndexes :
                             collection => filterInitialIndexes(selectInitialIndexes(collection));
-                    if (savedSearchModel.isNew() && !savedSearchModel.get('indexes')) {
+                    if (savedSearchModel.isNew() && savedSearchModel.get('indexes').length === 0) {
                         savedSearchModel.set('indexes', this.delayedGetIndexes(this.indexesCollection));
                     }
                     const queryState = savedSearchModel

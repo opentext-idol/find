@@ -234,6 +234,20 @@ define([
             });
         });
 
+        describe('after no databases are selected', function() {
+            beforeEach(function() {
+                this.selectedIndexesCollection.set([]);
+            });
+
+            it('contains two models', function() {
+                expect(this.collection.length).toBe(2);
+            });
+
+            it('removes the databases filter model', function() {
+                expect(this.collection.get(FiltersCollection.FilterType.INDEXES)).toBeUndefined();
+            });
+        });
+
         describe('after datesFilterModel has a minDate set', function() {
             beforeEach(function() {
                 this.datesFilterModel.set({
