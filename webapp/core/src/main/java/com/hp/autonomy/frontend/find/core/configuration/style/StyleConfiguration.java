@@ -31,6 +31,7 @@ import java.util.Map;
 @JsonDeserialize(builder = StyleConfiguration.StyleConfigurationBuilder.class)
 public class StyleConfiguration extends AbstractConfig<StyleConfiguration> {
     private final Map<String, String> simpleVariables;
+    private final Map<String, String> variables;
     private final String termHighlightColor;
     private final String termHighlightBackground;
 

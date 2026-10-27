@@ -32,7 +32,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -95,7 +94,7 @@ public class StyleSheetServiceImpl implements StyleSheetService {
     }
 
     // LESS variables used to customize the stylesheet, including git commit hash
-    private Map<String, String> lessVariables() {
+    private Map<String, String> lessVariables() throws CssGenerationException {
         final Map<String, String> variables = new HashMap<>();
         // path to ./static-COMMIT directory relative to the StyleController.getCss() endpoint
         variables.put("staticResourcesPath", "'../../static-" + gitCommitHash + '\'');
@@ -107,18 +106,21 @@ public class StyleSheetServiceImpl implements StyleSheetService {
         variables.put("termHighlightColor", configService.getConfig().getTermHighlightColor());
         variables.put("termHighlightBackground", configService.getConfig().getTermHighlightBackground());
 
-        final Map<String, String> customVariables = configService.getConfig().getSimpleVariables();
-        if(customVariables != null) {
-            final Map<String, String> mappedVariables = customVariables.entrySet()
-                .stream()
-                .collect(
-                    Collectors.toMap(
-                        e -> "USER_CUSTOM_" + e.getKey(),
-                        Map.Entry::getValue
-                    )
-                );
-            variables.putAll(mappedVariables);
+        final Map<String, String> legacyCustomVariables = configService.getConfig().getSimpleVariables();
+        if (legacyCustomVariables != null) {
+            legacyCustomVariables.forEach((key, value) -> variables.put("USER_CUSTOM_" + key, value));
         }
+
+        final Map<String, String> customVariables = configService.getConfig().getVariables();
+        if (customVariables != null) {
+            for (final String key : customVariables.keySet()) {
+                if (variables.containsKey(key)) {
+                    throw new CssGenerationException("variables: " + key + " is not allowed");
+                }
+                variables.put(key, customVariables.get(key));
+            }
+        }
+
         return variables;
     }
 }
