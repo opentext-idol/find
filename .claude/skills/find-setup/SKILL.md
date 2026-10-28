@@ -63,6 +63,14 @@ After the switch, the generated default admin login stops working: every login, 
 3. Edit `config.json` (keys below; it's plain JSON, so keep it valid).
 4. Start Find again and wait for `APPLICATION STARTED` (about 20–30 s).
 
+**What the keys are:** `config.schema.json`, a JSON schema documenting every `config.json` property, ships inside Find:
+```
+unzip -p find.war WEB-INF/classes/config.schema.json > config.schema.json     # in a Find source checkout: webapp/idol/src/main/resources/config.schema.json
+jq '.properties | keys' config.schema.json                                    # top-level sections
+jq '.["$defs"].viewConfig' config.schema.json                                 # one section, with a description per property
+```
+Read it before inventing a key: it gives the exact name, type and allowed values of each property, and which ones a feature needs. Find itself does not validate against it, so an unknown or misspelled key is silently ignored rather than reported. If a JSON Schema validator is available (e.g. `pipx run check-jsonschema --schemafile config.schema.json config.json`), run it after editing; otherwise check the keys against the schema by hand.
+
 Point Find at the backend servers in either of two ways:
 - **Settings page:** log in with the default login, fill in each server, click **Test Connection**, then **Save Changes**.
 - **`config.json` directly:** stop Find, edit, start it again. Most `config.json` changes need a restart.
@@ -119,7 +127,7 @@ Then look at the UI as each kind of user. The find-ui-check skill does this head
 - **Load data:** idol-index.
 - **Tailor the UI** to the data: find-customize says which skill does what (find-fields-and-filters, find-result-templates, find-dashboard, find-branding).
 - **Build a patched Find:** not covered by a skill yet.
-- **Look up a setting:** the Find and IDOL product documentation (HTML help shipped in the `*_Documentation.zip` files).
+- **Look up a setting:** `config.schema.json` inside `find.war` (§3) for `config.json` itself; the Find and IDOL product documentation (HTML help shipped in the `*_Documentation.zip` files) for everything else.
 
 ## Common issues
 

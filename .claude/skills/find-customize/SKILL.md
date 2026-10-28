@@ -15,6 +15,8 @@ description: Start here for broad requests to tailor, customise or "make OpenTex
 
 All files are in the Find home directory (`-Didol.find.home`). "Reload" = `GET /api/admin/customization/config/reload` as a FindAdmin user.
 
+`config.json` has a JSON schema documenting every property, shipped inside Find: `unzip -p find.war WEB-INF/classes/config.schema.json` (in a Find source checkout: `webapp/idol/src/main/resources/config.schema.json`). Check key names and allowed values there before editing — Find ignores keys it doesn't recognise. The `customization/*.json` files have no schema; the skills above describe their shape.
+
 ## Tailoring Find to a new dataset: order of work
 
 1. **Data first** (idol-index skill): the fields users filter on must be Parametric (or Numeric) in Content, dates must be clean, and the values tidy. Find does not change the data it displays.

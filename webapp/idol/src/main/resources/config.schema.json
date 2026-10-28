@@ -1,0 +1,999 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opentext-idol/find/webapp/idol/src/main/resources/config.schema.json",
+  "title": "Find config.json",
+  "description": "Structure of the config.json file in the Find home directory, which maps to the Java class IdolFindConfig.\n\nFind merges config.json over defaultIdolConfigFile.json, so no property is required: anything omitted falls back to the packaged default. Unknown properties are ignored, and an explicit null falls through to the default.",
+  "type": "object",
+
+  "properties": {
+    "login": {
+      "$ref": "#/$defs/communityAuthentication",
+      "description": "Authentication against an IDOL Community server."
+    },
+    "content": {
+      "$ref": "#/$defs/serverConfig",
+      "description": "The IDOL Content server (or DAH) used for querying."
+    },
+    "referenceField": {
+      "type": ["string", "null"],
+      "description": "Document field holding the reference used to identify a document, e.g. DREREFERENCE."
+    },
+    "queryManipulation": {
+      "$ref": "#/$defs/queryManipulation",
+      "description": "The IDOL Query Manipulation Service (QMS)."
+    },
+    "view": {
+      "$ref": "#/$defs/viewConfig",
+      "description": "The IDOL View server used for document viewing."
+    },
+    "answerServer": {
+      "$ref": "#/$defs/answerServerConfig",
+      "description": "The IDOL Answer Server used for answering questions and conversation."
+    },
+    "communityAgentStore": {
+      "$ref": "#/$defs/communityAgentStoreConfig",
+      "description": "The Agentstore belonging to the Community server; required by the related users feature."
+    },
+    "entitySearch": {
+      "$ref": "#/$defs/entitySearchConfig",
+      "description": "Agentstore-backed lookup of information about entities in the search text."
+    },
+    "controlPoint": {
+      "$ref": "#/$defs/controlPointConfig",
+      "description": "ControlPoint integration."
+    },
+    "nifi": {
+      "$ref": "#/$defs/nifiConfig",
+      "description": "Apache NiFi integration."
+    },
+    "savedSearches": {
+      "$ref": "#/$defs/savedSearchConfig",
+      "description": "Saved search behaviour."
+    },
+    "mmap": {
+      "$ref": "#/$defs/mmap",
+      "description": "MMAP integration."
+    },
+    "messageOfTheDay": {
+      "$ref": "#/$defs/messageOfTheDayConfig",
+      "description": "Banner message shown in the navigation bar."
+    },
+    "uiCustomization": {
+      "$ref": "#/$defs/uiCustomization",
+      "description": "Per-role UI options, filter and field display customisation."
+    },
+    "idolFieldPathNormalizerXMLPrefixes": {
+      "type": ["array", "null"],
+      "items": { "type": ["string", "null"] },
+      "description": "Field path prefixes stripped when normalising IDOL XML field paths, e.g. [\"DOCUMENTS\"]."
+    },
+    "fieldsInfo": {
+      "$ref": "#/$defs/fieldsInfo",
+      "description": "Mapping from Find's internal field IDs to the IDOL document fields that supply them."
+    },
+    "sunburst": {
+      "$ref": "#/$defs/sunburstConfiguration",
+      "description": "Sunburst results view."
+    },
+    "map": {
+      "$ref": "#/$defs/mapConfiguration",
+      "description": "Map results view."
+    },
+    "trending": {
+      "$ref": "#/$defs/trendingConfiguration",
+      "description": "Trending results view."
+    },
+    "themeTracker": {
+      "$ref": "#/$defs/themeTrackerConfig",
+      "description": "Theme tracker, backed by an IDOL Category server."
+    },
+    "combineMethod": {
+      "type": ["string", "null"],
+      "description": "IDOL combine method, e.g. \"Simple\"."
+    },
+    "minScore": {
+      "type": ["integer", "null"],
+      "description": "Default minimum relevance score for queries."
+    },
+    "statsServer": {
+      "$ref": "#/$defs/statsServerConfig",
+      "description": "The IDOL Stats Server used to record usage statistics."
+    },
+    "topicMapMaxResults": {
+      "type": ["integer", "null"],
+      "description": "Maximum number of documents considered when building a topic map."
+    },
+    "storedStateField": {
+      "type": ["string", "null"],
+      "description": "Document field holding a stored state token."
+    },
+    "comparisonStoreStateMaxResults": {
+      "type": ["integer", "null"],
+      "description": "Maximum number of results stored in a state token when comparing searches. Defaults to 1000000, the largest value IDOL accepts."
+    },
+    "exportStoreStateMaxResults": {
+      "type": ["integer", "null"],
+      "description": "Maximum number of results stored in a state token when exporting. Defaults to 1000000, the largest value IDOL accepts."
+    },
+    "documentSummaryMaxLength": {
+      "type": ["integer", "null"],
+      "description": "Maximum length of the generated document summary, in characters."
+    },
+    "export": {
+      "$ref": "#/$defs/exportConfig",
+      "description": "Export of search results."
+    },
+    "search": {
+      "$ref": "#/$defs/searchConfig",
+      "description": "Search page behaviour: sort options and spellcheck."
+    },
+    "users": {
+      "$ref": "#/$defs/usersConfig",
+      "description": "User-related features."
+    }
+  },
+
+  "$defs": {
+
+    "aciProtocol": {
+      "type": ["string", "null"],
+      "enum": ["HTTP", "HTTPS", null],
+      "description": "Transport protocol. Case-sensitive."
+    },
+
+    "productType": {
+      "type": ["string", "null"],
+      "enum": [
+        "ANSWERSERVER",
+        "AXE",
+        "CAP",
+        "CLASSSERVER",
+        "DAH",
+        "DIH",
+        "DISTRIBUTED_CONNECTOR",
+        "IDOLPROXY",
+        "QMS",
+        "SERVICECOORDINATOR",
+        "STATS",
+        "UASERVER",
+        "VIEW",
+        null
+      ],
+      "description": "An IDOL component type. AXE is Content, CLASSSERVER is Category, UASERVER is Community, CAP is IndexTasks, SERVICECOORDINATOR is Coordinator. Case-sensitive."
+    },
+
+    "serverConfig": {
+      "type": ["object", "null"],
+      "description": "An ACI server. When the component is used, the host must be non-blank and the port must be between 1 and 65535.",
+      "properties": {
+        "protocol": { "$ref": "#/$defs/aciProtocol", "description": "Protocol of the ACI port. Defaults to HTTP." },
+        "host": {
+          "type": ["string", "null"],
+          "description": "Hostname or IP address of the server."
+        },
+        "port": {
+          "type": ["integer", "null"],
+          "description": "ACI port. Must be between 1 and 65535 for a server that is used."
+        },
+        "serviceProtocol": {
+          "$ref": "#/$defs/aciProtocol",
+          "description": "Protocol of the service port. Defaults to HTTP; discovered automatically when the server is validated."
+        },
+        "servicePort": {
+          "type": ["integer", "null"],
+          "description": "Service port. Discovered automatically when the server is validated."
+        },
+        "indexProtocol": {
+          "$ref": "#/$defs/aciProtocol",
+          "description": "Protocol of the index port. Defaults to HTTP; discovered automatically when the server is validated."
+        },
+        "indexPort": {
+          "type": ["integer", "null"],
+          "description": "Index port. Discovered automatically when the server is validated."
+        },
+        "productType": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/$defs/productType" },
+          "description": "Component types the server is allowed to be; checked against action=GetVersion when the server is validated."
+        },
+        "productTypeRegex": {
+          "type": ["string", "null"],
+          "description": "Java regular expression matched against the server's product types, as an alternative to productType. Useful for connectors, e.g. \".*?CONNECTOR\"."
+        },
+        "indexErrorMessage": {
+          "type": ["string", "null"],
+          "description": "Error message expected when testing the index port. If absent, the server is assumed not to support indexing."
+        }
+      }
+    },
+
+    "usernameAndPassword": {
+      "type": ["object", "null"],
+      "properties": {
+        "username": { "type": ["string", "null"] },
+        "password": { "type": ["string", "null"] }
+      }
+    },
+
+    "communityAuthentication": {
+      "type": ["object", "null"],
+      "properties": {
+        "name": {
+          "type": ["string", "null"],
+          "description": "Type ID for the authentication method. Only \"CommunityAuthentication\" is supported; it is also the default when the property is absent."
+        },
+        "method": {
+          "type": ["string", "null"],
+          "description": "IDOL security repository to read users from, e.g. \"autonomy\" for built-in users. The special value \"default\" (case-insensitive) uses the defaultLogin instead of Community, and skips validation of the community server."
+        },
+        "community": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "The IDOL Community server. Required unless method is \"default\"."
+        },
+        "defaultLogin": {
+          "$ref": "#/$defs/usernameAndPassword",
+          "description": "Credentials used when method is \"default\". Find generates these on first startup and removes them once Community authentication is configured."
+        }
+      }
+    },
+
+    "queryManipulation": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": {
+          "type": ["boolean", "null"],
+          "description": "When false, queries go directly to the content server and no other setting in this section is used."
+        },
+        "server": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "The QMS server. Required when enabled is true."
+        },
+        "expandQuery": { "type": ["boolean", "null"], "description": "Expand queries using synonyms." },
+        "synonymDatabaseMatch": {
+          "type": ["boolean", "null"],
+          "description": "Restrict synonym expansion to the databases being searched."
+        },
+        "explicitProfiling": { "type": ["boolean", "null"], "description": "Send the user's profile with queries." },
+        "blacklist": {
+          "type": ["string", "null"],
+          "description": "Name of the QMS blacklist to apply, e.g. \"ISO_BLACKLIST\"."
+        },
+        "typeAheadMode": {
+          "type": ["string", "null"],
+          "enum": ["Dictionary", "Index", null],
+          "description": "Source QMS uses for type-ahead suggestions. Case-sensitive."
+        }
+      }
+    },
+
+    "viewConfig": {
+      "type": ["object", "null"],
+      "description": "The View server's own connection details are set directly on this object rather than in a nested server object.",
+      "properties": {
+        "protocol": {
+          "$ref": "#/$defs/aciProtocol",
+          "description": "Protocol of the View server's ACI port. Defaults to HTTP."
+        },
+        "host": { "type": ["string", "null"], "description": "Hostname or IP address of the View server." },
+        "port": { "type": ["integer", "null"], "description": "ACI port of the View server." },
+        "serviceProtocol": {
+          "$ref": "#/$defs/aciProtocol",
+          "description": "Protocol of the View server's service port. Defaults to HTTP."
+        },
+        "servicePort": { "type": ["integer", "null"], "description": "Service port of the View server." },
+        "productType": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/$defs/productType" },
+          "description": "Component types the View server is allowed to be."
+        },
+        "serverConfig": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "Alternative to setting protocol/host/port/serviceProtocol/servicePort/productType directly. Takes precedence over them when present."
+        },
+        "connector": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "Connector used when viewingMode is CONNECTOR."
+        },
+        "referenceField": {
+          "type": ["string", "null"],
+          "description": "Document field sent to View as the reference, e.g. URL, DREREFERENCE or FILE_PATH."
+        },
+        "viewingMode": {
+          "type": ["string", "null"],
+          "enum": ["FIELD", "CONNECTOR", "UNIVERSAL", null],
+          "description": "How documents are retrieved for viewing. Defaults to FIELD. Case-sensitive."
+        },
+        "highlighting": { "type": ["boolean", "null"], "description": "Highlight query terms in the viewed document." }
+      }
+    },
+
+    "answerServerConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": { "type": ["boolean", "null"] },
+        "server": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "The Answer Server. Required when enabled is true."
+        },
+        "systemNames": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Answer Server systems queried for answers."
+        },
+        "conversationSystemName": {
+          "type": ["string", "null"],
+          "description": "Answer Server system used for the conversation (chatbot) feature."
+        },
+        "conceptualMinScore": {
+          "type": ["number", "null"],
+          "description": "Minimum score for an answer from a conceptual (passage extraction) system to be shown."
+        }
+      }
+    },
+
+    "communityAgentStoreConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": { "type": ["boolean", "null"] },
+        "server": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "Community's Agentstore. Required when enabled is true."
+        }
+      }
+    },
+
+    "entitySearchConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": { "type": ["boolean", "null"] },
+        "server": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "Agentstore holding the entity database. Required when enabled is true."
+        },
+        "absWeight": { "type": ["boolean", "null"], "description": "Use absolute weights when matching entities." },
+        "agentBooleanField": {
+          "type": ["string", "null"],
+          "description": "Agentstore field holding the agent boolean expression, e.g. AGENTBOOL."
+        },
+        "combine": {
+          "type": ["string", "null"],
+          "description": "IDOL combine method used for the entity query, e.g. \"FieldCheck\"."
+        },
+        "idolPrintFields": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Entity document fields returned and displayed."
+        },
+        "answerServer": {
+          "$ref": "#/$defs/answerServerConfig",
+          "description": "Answer Server used to generate entity descriptions. Must be present when entity search is enabled."
+        },
+        "answerServerDatabaseMatch": {
+          "type": ["string", "null"],
+          "description": "Answer Server database searched for entity descriptions, e.g. \"Wikipedia\"."
+        },
+        "answerServerContentField": {
+          "type": ["string", "null"],
+          "description": "Field of the Answer Server result used as the description, e.g. DRECONTENT."
+        },
+        "answerServerTimeoutSecs": {
+          "type": ["number", "null"],
+          "description": "Timeout for the Answer Server request, in seconds. A negative value means no timeout."
+        },
+        "databaseChoices": {
+          "type": ["object", "null"],
+          "additionalProperties": {
+            "type": ["array", "null"],
+            "items": { "type": ["string", "null"] }
+          },
+          "description": "Named groups of entity databases offered to the user; maps a display name to the list of databases."
+        },
+        "databaseChoicesVisible": { "type": ["boolean", "null"], "description": "Show the database choices in the UI." }
+      }
+    },
+
+    "controlPointConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": { "type": ["boolean", "null"] },
+        "server": {
+          "$ref": "#/$defs/controlPointServerConfig",
+          "description": "The ControlPoint web API. Required when enabled."
+        }
+      }
+    },
+
+    "controlPointServerConfig": {
+      "type": ["object", "null"],
+      "description": "An HTTP server rather than an ACI server. When ControlPoint is enabled, protocol, host and port must all be set.",
+      "properties": {
+        "protocol": {
+          "type": ["string", "null"],
+          "description": "\"http\" or \"https\", matched case-insensitively."
+        },
+        "host": { "type": ["string", "null"], "description": "Hostname or IP address." },
+        "port": {
+          "type": ["integer", "null"],
+          "description": "Port. Must be between 1 and 65535 when ControlPoint is enabled."
+        },
+        "basePath": {
+          "type": ["string", "null"],
+          "description": "Path the web API is served under, e.g. \"/WebApi/api\"."
+        },
+        "credentials": {
+          "$ref": "#/$defs/credentialsConfig",
+          "description": "Credentials for the ControlPoint API. The password is encrypted in place on first startup."
+        }
+      }
+    },
+
+    "credentialsConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "username": { "type": ["string", "null"] },
+        "password": {
+          "type": ["string", "null"],
+          "description": "An empty string removes the stored password; otherwise the value is encrypted and rewritten on startup."
+        }
+      }
+    },
+
+    "nifiConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": { "type": ["boolean", "null"] },
+        "server": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "The NiFi server. Required when enabled is true."
+        },
+        "listAction": {
+          "type": ["string", "null"],
+          "description": "NiFi action that responds with the list of available actions. Defaults to \"listactions\"."
+        }
+      }
+    },
+
+    "savedSearchConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "pollForUpdates": {
+          "type": ["boolean", "null"],
+          "description": "Poll for new results matching saved searches."
+        },
+        "pollingInterval": {
+          "type": ["integer", "null"],
+          "description": "Minutes between polls. Must be greater than 0 when pollForUpdates is true."
+        },
+        "sharingEnabled": {
+          "type": ["boolean", "null"],
+          "description": "Allow users to share saved searches. Defaults to true."
+        }
+      }
+    },
+
+    "mmap": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": { "type": ["boolean", "null"] },
+        "baseUrl": { "type": ["string", "null"], "description": "Base URL of the MMAP instance." }
+      }
+    },
+
+    "messageOfTheDayConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "message": {
+          "type": ["string", "null"],
+          "description": "Text shown in the navigation bar. No message is shown when this is absent or null."
+        },
+        "cssClass": {
+          "type": ["string", "null"],
+          "description": "CSS class applied to the message, e.g. \"text-info\" or \"text-warning\"."
+        }
+      }
+    },
+
+    "uiCustomization": {
+      "type": ["object", "null"],
+      "description": "Any property not listed below is merged into specialUrlPrefixes.",
+      "properties": {
+        "options": {
+          "type": ["object", "null"],
+          "description": "UI options, each set per role. Options other than those listed here are kept but not read by Find.",
+          "properties": {
+            "enableDashboards": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Show the dashboards. Has no effect unless dashboards.json defines at least one dashboard."
+            },
+            "enableMetaFilter": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Show the box at the top of the filter sidebar that filters the list of filters by name."
+            },
+            "enableIndexesFilter": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Show the databases filter. Defaults to true for both roles."
+            },
+            "enableDatesFilter": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Show the dates filter. Defaults to true for both roles."
+            },
+            "enableGeographyFilter": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Show the geography filter. Defaults to true for both roles."
+            },
+            "enableDocumentSelectionFilter": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Show the document selection filter. Defaults to true for both roles."
+            },
+            "enableRelatedConcepts": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Show the related concepts panel."
+            },
+            "enableSavedSearch": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Allow searches to be saved as a snapshot or saved query."
+            },
+            "enableSideBar": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Show the application sidebar. Has no effect unless dashboards are enabled or applications.json defines an application."
+            },
+            "enableTypeAhead": {
+              "$ref": "#/$defs/uiCustomizationBooleanRule",
+              "description": "Suggest search terms as the user types. Suggestions come from QMS when queryManipulation is enabled, and from Content term expansion otherwise."
+            },
+            "resultViewOrder": {
+              "$ref": "#/$defs/uiCustomizationResultViewOrderRule",
+              "description": "Which results views are available and the order of their tabs."
+            }
+          },
+          "additionalProperties": { "$ref": "#/$defs/uiCustomizationRule" }
+        },
+        "filterOrder": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Order of the filters in the search sidebar. Known IDs are metaFilter, indexesFilter, datesFilter, geographyFilter, documentSelectionFilter and parametricFilter; \"-\" inserts a separator. Filters left out keep their default position."
+        },
+        "defaultDeselectedDatabases": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Databases not selected when a new search is started."
+        },
+        "parametricNeverShow": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Field paths never offered as parametric filters."
+        },
+        "parametricAlwaysShow": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Field paths always offered as parametric filters, even when they have no values for the current query."
+        },
+        "parametricOrder": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Field paths listed first, in this order, in the parametric filter list."
+        },
+        "parametricValuesSort": {
+          "type": ["string", "null"],
+          "enum": [
+            "Off",
+            "Alphabetical",
+            "Date",
+            "DocumentCount",
+            "NumberDecreasing",
+            "NumberIncreasing",
+            "ReverseAlphabetical",
+            "ReverseDate",
+            "ReverseDocumentCount",
+            null
+          ],
+          "description": "Order of the values within a parametric filter. Case-sensitive."
+        },
+        "specialUrlPrefixes": {
+          "type": ["object", "null"],
+          "additionalProperties": { "type": ["string", "null"] },
+          "description": "Maps a document content type to the URL prefix used to open it, e.g. \"application/msword\": \"ms-word:ofv|u|\"."
+        },
+        "previewWhitelistUrls": {
+          "type": ["object", "null"],
+          "additionalProperties": { "type": ["string", "null"] },
+          "description": "Renders your own HTML in the document preview panel for documents whose reference matches a pattern, instead of using the normal viewing configuration.\n\nEach property name is a JavaScript regular expression, matched case-insensitively and unanchored against the document's reference; the value is the HTML template used when it matches. Entries are tried in order and the first match wins. Audio, image and video documents are previewed as media regardless of this setting.\n\n<%- name %> inserts an HTML-escaped value, <%= name %> inserts it unescaped, and <% ... %> runs JavaScript. Referencing a name the document causes the preview to fail to render, so guard anything optional.\n\nExample, embedding a YouTube video whose ID is captured from the reference:\n  \"^(?:https?://)?www\\\\.youtube\\\\.com/watch(.*?)[?&]v=([^&?]+)(.*)\": \"<iframe class=\\\"preview-document-frame\\\" allow=\\\"autoplay; encrypted-media\\\" allowfullscreen src=\\\"https://www.youtube-nocookie.com/embed/<%-match[2]%>\\\">\"\n\nAvailable names are the attributes of the document being previewed, the same as for customisation templates; and 'match': match[0] is the matched text and match[1] onwards are the capture groups."
+        },
+        "errorCallSupportString": {
+          "type": ["string", "null"],
+          "description": "Text shown alongside error messages, e.g. support contact details."
+        },
+        "openSharedDashboardQueryAsNewSearch": {
+          "type": ["boolean", "null"],
+          "description": "Open a widget's query from a shared dashboard as a new search rather than the saved search."
+        },
+        "profile": {
+          "$ref": "#/$defs/profileOptions",
+          "description": "User profile and recommendation options."
+        },
+        "listViewPagingSize": {
+          "type": ["integer", "null"],
+          "description": "Number of results per page in the list view."
+        },
+        "fetchOnDemand": {
+          "type": ["boolean", "null"],
+          "description": "Fetch parametric field values only when the user opens the filter, rather than up front."
+        }
+      },
+      "additionalProperties": { "type": ["string", "null"] }
+    },
+
+    "uiCustomizationRule": {
+      "type": ["object", "null"],
+      "description": "Value of a UI option per role. Property names are role names; only \"user\" and \"bi\" are read.",
+      "additionalProperties": true
+    },
+
+    "uiCustomizationBooleanRule": {
+      "type": ["object", "null"],
+      "description": "Whether a UI feature is shown, per role. A user with the BI role gets the \"bi\" value, except that \"user\": true still wins unless \"bi\" is explicitly false.",
+      "properties": {
+        "user": { "type": ["boolean", "null"], "description": "Value for a user with the FindUser role." },
+        "bi": { "type": ["boolean", "null"], "description": "Value for a user with the FindBI role." }
+      },
+      "additionalProperties": true
+    },
+
+    "uiCustomizationResultViewOrderRule": {
+      "type": ["object", "null"],
+      "description": "Results views offered, per role, in tab order. A user with the BI role gets the \"bi\" list, falling back to the \"user\" list only when \"bi\" is absent or null - an empty \"bi\" list shows no views at all. Known view IDs are topic-map, list, recommendation, sunburst, map, table, trending, facts and related-users; a view left out of the list is not shown.",
+      "properties": {
+        "user": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Views for a user with the FindUser role."
+        },
+        "bi": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Views for a user with the FindBI role."
+        }
+      },
+      "additionalProperties": true
+    },
+
+    "profileOptions": {
+      "type": ["object", "null"],
+      "properties": {
+        "intentBasedRanking": {
+          "type": ["boolean", "null"],
+          "description": "Allow the user to promote documents using intent-based ranking."
+        },
+        "maxProfiles": {
+          "type": ["integer", "null"],
+          "description": "Number of the user's profiles used on the My Recommendations page."
+        },
+        "maxResultsPerProfile": {
+          "type": ["integer", "null"],
+          "description": "Number of results per profile on the My Recommendations page."
+        },
+        "maxTerms": {
+          "type": ["integer", "null"],
+          "description": "Number of profile terms used when querying for recommendations."
+        },
+        "highlightTerms": {
+          "type": ["boolean", "null"],
+          "description": "Highlight the user's profile terms in recommendations."
+        },
+        "updateProfileOnView": {
+          "type": ["boolean", "null"],
+          "description": "Update the user's profile whenever they view a document."
+        }
+      }
+    },
+
+    "fieldsInfo": {
+      "type": ["object", "null"],
+      "description": "Each property name is a Find field ID - the ID Find's templates and features refer to, e.g. \"authors\", \"thumbnail\", \"latitude\".",
+      "additionalProperties": { "$ref": "#/$defs/fieldInfo" }
+    },
+
+    "fieldInfo": {
+      "type": ["object", "null"],
+      "properties": {
+        "names": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "IDOL document fields supplying this field, in order of preference. A path may end in /* to match child elements, e.g. \"FACTS/*\"."
+        },
+        "name": {
+          "type": ["string", "null"],
+          "description": "Shorthand for a single entry in names; may be combined with names."
+        },
+        "type": {
+          "type": ["string", "null"],
+          "description": "One of STRING, DATE, NUMBER, BOOLEAN, GEOINDEX or RECORD, matched case-insensitively. Defaults to STRING."
+        },
+        "displayName": {
+          "type": ["string", "null"],
+          "description": "Name shown to the user in filters and result previews."
+        },
+        "advanced": {
+          "type": ["boolean", "null"],
+          "description": "Hide the field from the default document preview; it is still in the expanded metadata view and available to templates. Defaults to false."
+        },
+        "values": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/$defs/fieldValue" },
+          "description": "Display names for specific values of the field."
+        },
+        "value": {
+          "$ref": "#/$defs/fieldValue",
+          "description": "Shorthand for a single entry in values; may be combined with values."
+        },
+        "csvExport": { "type": ["boolean", "null"], "description": "Include the field in CSV exports." },
+        "childMapping": {
+          "type": ["string", "null"],
+          "enum": ["ATTRIBUTE", "ELEMENTNAME", null],
+          "description": "Where a RECORD field's entries come from: the node's attributes or its child element names."
+        }
+      }
+    },
+
+    "fieldValue": {
+      "type": ["object", "null"],
+      "properties": {
+        "value": {
+          "description": "The value as it appears in the document. Matching is done by converting both this and the document's value to strings and comparing them case-insensitively, so a string, number or boolean are all fine and 5 and \"5\" are equivalent."
+        },
+        "displayValue": { "type": ["string", "null"], "description": "Name shown to the user in place of the value." }
+      }
+    },
+
+    "sunburstConfiguration": {
+      "type": ["object", "null"],
+      "properties": {
+        "allowMultipleDatabases": {
+          "type": ["boolean", "null"],
+          "description": "Allow the sunburst to span several databases. Set to false where field configuration differs between databases."
+        }
+      }
+    },
+
+    "mapConfiguration": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": {
+          "type": ["boolean", "null"],
+          "description": "Must be present - not null - whenever the map section itself is present."
+        },
+        "tileUrlTemplate": {
+          "type": ["string", "null"],
+          "description": "Leaflet tile URL template. Must be non-blank when enabled is true."
+        },
+        "attribution": {
+          "type": ["string", "null"],
+          "description": "Attribution text shown on the map, as required by the tile provider."
+        },
+        "resultsStep": {
+          "type": ["integer", "null"],
+          "description": "Number of results loaded onto the map at a time."
+        },
+        "initialLocation": {
+          "$ref": "#/$defs/initialLocation",
+          "description": "Centre of the map before the user moves it."
+        },
+        "locationFields": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/$defs/mapField" },
+          "description": "Sets of document fields that can be plotted on the map."
+        }
+      }
+    },
+
+    "initialLocation": {
+      "type": ["object", "null"],
+      "properties": {
+        "latitude": { "type": ["number", "null"] },
+        "longitude": { "type": ["number", "null"] }
+      }
+    },
+
+    "mapField": {
+      "type": ["object", "null"],
+      "properties": {
+        "displayName": {
+          "type": ["string", "null"],
+          "description": "Name shown to the user for this set of locations."
+        },
+        "latitudeField": { "type": ["string", "null"], "description": "Document field holding the latitude." },
+        "longitudeField": { "type": ["string", "null"], "description": "Document field holding the longitude." },
+        "geoindexField": {
+          "type": ["string", "null"],
+          "description": "Document field indexed as a GeoIndex field, used for geographic filtering."
+        },
+        "iconName": { "type": ["string", "null"], "description": "Icon shown on the marker, e.g. \"hp-record\"." },
+        "iconColor": { "type": ["string", "null"], "description": "Colour of the icon, e.g. \"white\"." },
+        "markerColor": { "type": ["string", "null"], "description": "Colour of the marker, e.g. \"blue\"." }
+      }
+    },
+
+    "trendingConfiguration": {
+      "type": ["object", "null"],
+      "properties": {
+        "dateField": {
+          "type": ["string", "null"],
+          "description": "Document field used as the date axis, e.g. AUTN_DATE. Must resolve to a non-empty field path."
+        },
+        "numberOfValues": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Number of field values plotted."
+        },
+        "defaultNumberOfBuckets": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Number of time buckets used initially. Must lie between minNumberOfBuckets and maxNumberOfBuckets."
+        },
+        "minNumberOfBuckets": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Fewest time buckets the user can select."
+        },
+        "maxNumberOfBuckets": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Most time buckets the user can select."
+        }
+      }
+    },
+
+    "themeTrackerConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": { "type": ["boolean", "null"] },
+        "category": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "The IDOL Category server holding the clusters."
+        },
+        "databaseNames": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] },
+          "description": "Databases the clusters are built from."
+        },
+        "minScore": { "type": ["number", "null"], "description": "Minimum cluster score to display." },
+        "jobName": {
+          "type": ["string", "null"],
+          "description": "Name of the Category clustering job, e.g. \"CATEGORIES\"."
+        }
+      }
+    },
+
+    "statsServerConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": { "type": ["boolean", "null"] },
+        "server": {
+          "$ref": "#/$defs/serverConfig",
+          "description": "The IDOL Stats Server."
+        }
+      }
+    },
+
+    "exportConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "powerpoint": { "$ref": "#/$defs/powerPointConfig" }
+      }
+    },
+
+    "powerPointConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "templateFile": {
+          "type": ["string", "null"],
+          "description": "Path to a .pptx file used as the template. Must exist when non-blank."
+        },
+        "marginTop": { "$ref": "#/$defs/powerPointMargin" },
+        "marginBottom": { "$ref": "#/$defs/powerPointMargin" },
+        "marginLeft": { "$ref": "#/$defs/powerPointMargin" },
+        "marginRight": { "$ref": "#/$defs/powerPointMargin" }
+      }
+    },
+
+    "powerPointMargin": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "exclusiveMaximum": 1,
+      "description": "Margin as a proportion of the slide. The top and bottom margins must sum to less than 1, as must the left and right margins."
+    },
+
+    "searchConfig": {
+      "type": ["object", "null"],
+      "description": "This section is used as given rather than merged with the default, so a partial search section replaces all of it.",
+      "properties": {
+        "defaultSortOption": {
+          "type": ["string", "null"],
+          "description": "Sort option selected initially. Must be one of the keys of sortOptions. Defaults to \"relevance\"."
+        },
+        "sortOptions": {
+          "type": ["object", "null"],
+          "additionalProperties": { "$ref": "#/$defs/searchSortOption" },
+          "description": "Sort options offered to the user, keyed by ID. Defaults to relevance, date and reverseDate."
+        },
+        "spellCheck": { "$ref": "#/$defs/spellCheckConfig" }
+      }
+    },
+
+    "searchSortOption": {
+      "type": ["object", "null"],
+      "properties": {
+        "sort": {
+          "type": ["string", "null"],
+          "description": "Value sent to IDOL as the sort parameter, e.g. \"relevance\", \"reversedate\" or \"PRICE:NumberIncreasing\". Must be non-blank."
+        },
+        "label": {
+          "type": ["string", "null"],
+          "description": "Text shown to the user. Falls back to the option's ID when absent."
+        }
+      }
+    },
+
+    "spellCheckConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": { "type": ["boolean", "null"], "description": "Defaults to true." }
+      }
+    },
+
+    "usersConfig": {
+      "type": ["object", "null"],
+      "description": "This section is used as given rather than merged with the default, so a partial users section replaces all of it.",
+      "properties": {
+        "relatedUsers": { "$ref": "#/$defs/relatedUsersConfig" }
+      }
+    },
+
+    "relatedUsersConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "enabled": {
+          "type": ["boolean", "null"],
+          "description": "Requires communityAgentStore to be enabled as well."
+        },
+        "interests": {
+          "$ref": "#/$defs/relatedUsersSourceConfig",
+          "description": "Configuration for reading users with a shared interest. Required when enabled is true."
+        },
+        "expertise": {
+          "$ref": "#/$defs/relatedUsersSourceConfig",
+          "description": "Configuration for reading expert users. Required when enabled is true."
+        }
+      }
+    },
+
+    "relatedUsersSourceConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "agentStoreProfilesDatabase": {
+          "type": ["string", "null"],
+          "description": "Agentstore database holding the profiles. Defaults to \"profile\"."
+        },
+        "namedArea": {
+          "type": ["string", "null"],
+          "description": "Community named area the profiles belong to. Defaults to \"default\" for interests and \"experts\" for expertise."
+        },
+        "userDetailsFields": {
+          "type": ["array", "null"],
+          "items": { "$ref": "#/$defs/userDetailsFieldConfig" },
+          "description": "User fields shown alongside the related user."
+        }
+      }
+    },
+
+    "userDetailsFieldConfig": {
+      "type": ["object", "null"],
+      "properties": {
+        "name": {
+          "type": ["string", "null"],
+          "description": "Name of the Community user field. Required when the related users feature is enabled."
+        }
+      }
+    }
+  }
+}

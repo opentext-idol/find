@@ -7,7 +7,7 @@ description: Change how OpenText Find shows each search result or the document p
 
 ## Rules (read first)
 
-1. **Templates use `fieldsInfo` ids, not raw field names.** Every field a template reads must be defined in `config.json` `fieldsInfo` (find-fields-and-filters skill); adding one there needs a Find restart.
+1. **Templates use `fieldsInfo` ids, not raw field names.** Every field a template reads must be defined in `config.json` `fieldsInfo` (find-fields-and-filters skill); adding one there needs a Find restart. For the shape of a `fieldsInfo` entry, see Find's own JSON schema for `config.json`: `unzip -p find.war WEB-INF/classes/config.schema.json | jq '.["$defs"].fieldInfo'` (in a Find source checkout: `webapp/idol/src/main/resources/config.schema.json`).
 2. **Back up** `customization/templates.json` before editing; keep it valid JSON.
 3. **Template changes need a reload** (as a FindAdmin user), not a restart. Field changes in `config.json` need a restart.
 4. **Passwords:** read them from the credentials file into a variable; never print them.

@@ -23,3 +23,8 @@ Find consists of four modules:
 # Maven Profiles
 
 By default, `mvn install` runs webpack in `development` mode. Running with the `production` profile builds webpack in `production` mode, which minifies the JavaScript.
+
+# Additional Documentation
+
+- `idol/src/main/resources/config.schema.json` is a JSON schema for the configuration file.  This is shipped in the `idol` JAR.
+- The `api-contract` module contains an OpenAPI specification for the REST API.  This is also shipped in the `com.hp.autonomy.frontend.find:core:<version>:yaml:openapi`.

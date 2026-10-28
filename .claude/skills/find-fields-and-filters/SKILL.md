@@ -13,7 +13,8 @@ Everything here is in Find's `config.json` (in the Find home directory, set by `
 2. **Merge, don't replace.** Edit the keys below inside the existing file; leave the server settings (`content`, `login`, `view`, …) alone.
 3. **Filters come from Content, not from `fieldsInfo`.** Find offers **every** Parametric, Numeric and NumericDate field in Content as a filter, including internal ones like `AUTN_DATE`. To add a filter, the field must have one of those types in Content (idol-index skill). To remove one, list it in `parametricNeverShow`.
 4. **`parametricOrder`, `parametricNeverShow` and sort strings take raw Content field names** (upper-case, e.g. `PRICE_GBP`). **`fieldsInfo` keys are Find ids** (e.g. `price`), used by templates.
-5. **Passwords:** read them from the credentials file into a variable; never print them.
+5. **The keys below are enough for the usual job.** For anything else — a key not listed here, or the exact allowed values of one — read Find's own schema for `config.json` rather than guessing: `unzip -p find.war WEB-INF/classes/config.schema.json > config.schema.json` (in a Find source checkout: `webapp/idol/src/main/resources/config.schema.json`), then e.g. `jq '.["$defs"].uiCustomization' config.schema.json`. Find ignores keys it doesn't recognise without complaining, so a typo looks exactly like a setting that had no effect.
+6. **Passwords:** read them from the credentials file into a variable; never print them.
 
 ## Know the data first
 
@@ -74,7 +75,7 @@ What each part does:
 | `defaultSortOption` | Key of the sort used first |
 | `messageOfTheDay.message` | Text in the top bar |
 
-Other `uiCustomization` keys: `filterOrder` (sidebar sections: `metaFilter`, `indexesFilter`, `datesFilter`, `geographyFilter`, `documentSelectionFilter`, `parametricFilter`; `"-"` for a spacer), `parametricAlwaysShow`, `defaultDeselectedDatabases` (e.g. empty stock databases), `parametricValuesSort` (`DocumentCount`, `Alphabetical`, …), `listViewPagingSize`.
+Other `uiCustomization` keys worth knowing: `filterOrder` (order of the sidebar sections), `parametricAlwaysShow`, `defaultDeselectedDatabases` (e.g. empty stock databases), `parametricValuesSort`, `listViewPagingSize`. Their allowed values, and the keys not listed here, are in the schema's `uiCustomization` definition (rule 5); `fieldsInfo` and `search` likewise.
 
 ## Apply
 
