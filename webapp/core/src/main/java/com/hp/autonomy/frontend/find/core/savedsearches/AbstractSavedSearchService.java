@@ -122,6 +122,9 @@ public abstract class AbstractSavedSearchService<T extends SavedSearch<T, B>, B 
     @Override
     public T getDashboardSearch(final long id) {
         final T search = crudRepository.findByActiveTrueAndId(id);
+        if (search == null) {
+            throw new IllegalArgumentException("Saved search not found: " + id);
+        }
 
         final Long userId = userEntityAuditorAware.getCurrentAuditor().map(u -> u.getUserId()).orElse(null);
 
