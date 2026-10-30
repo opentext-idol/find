@@ -448,7 +448,8 @@
         "FACTS"
       ],
       "type": "RECORD",
-      "advanced": true
+      "advanced": true,
+      "csvExport": false
     }
   }
 }
