@@ -89,7 +89,7 @@ public class IdolSecurity {
             .exceptionHandling(e -> e
                 .authenticationEntryPoint(authenticationEntryPoint)
             ).logout(l -> l
-                .logoutUrl("/logout")
+                .logoutRequestMatcher(PathPatternRequestMatcher.pathPattern(HttpMethod.POST, "/logout"))
                 .logoutSuccessUrl(FindController.DEFAULT_LOGIN_PAGE)
             ).authorizeHttpRequests(a -> a
                 .requestMatchers(FindController.APP_PATH + "/**").hasAnyRole(FindRole.USER.name())
