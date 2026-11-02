@@ -15,21 +15,14 @@
 package com.hp.autonomy.frontend.find.idol.view;
 
 import com.autonomy.aci.client.services.AciErrorException;
-import com.hp.autonomy.frontend.configuration.ConfigFileService;
-import com.hp.autonomy.frontend.configuration.ConfigResponse;
-import com.hp.autonomy.frontend.configuration.authentication.CommunityPrincipal;
-import com.hp.autonomy.frontend.find.core.configuration.ProfileOptions;
-import com.hp.autonomy.frontend.find.core.configuration.UiCustomization;
 import com.hp.autonomy.frontend.find.core.view.ViewController;
 import com.hp.autonomy.frontend.find.core.web.ControllerUtils;
 import com.hp.autonomy.frontend.find.core.web.ErrorModelAndViewInfo;
 import com.hp.autonomy.frontend.find.idol.api.ViewApi;
-import com.hp.autonomy.frontend.find.idol.configuration.IdolFindConfig;
 import com.hp.autonomy.frontend.logging.Markers;
 import com.hp.autonomy.searchcomponents.core.view.ViewingPart;
 import com.hp.autonomy.searchcomponents.idol.view.*;
 import com.hp.autonomy.user.UserService;
-import com.hpe.bigdata.frontend.spring.authentication.AuthenticationInformationRetriever;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -46,17 +39,13 @@ import org.springframework.web.servlet.ModelAndView;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.util.Optional;
 
 @Controller
 @Slf4j
 class IdolViewController extends ViewController<IdolViewRequest, String, AciErrorException> implements ViewApi {
     private final ControllerUtils controllerUtils;
     private final UserService userService;
-    private final AuthenticationInformationRetriever<?, CommunityPrincipal> authenticationInformationRetriever;
     private final HttpServletResponse response;
-
-    private final boolean updateProfileOnView;
 
     @SuppressWarnings("TypeMayBeWeakened")
     @Autowired
@@ -65,19 +54,12 @@ class IdolViewController extends ViewController<IdolViewRequest, String, AciErro
             final ObjectFactory<IdolViewRequestBuilder> viewRequestBuilder,
             final ControllerUtils controllerUtils,
             final UserService userService,
-            final AuthenticationInformationRetriever<?, CommunityPrincipal> authenticationInformationRetriever,
-            final ConfigFileService<IdolFindConfig> configService,
             final HttpServletResponse response
     ) {
         super(viewServerService, viewRequestBuilder);
         this.controllerUtils = controllerUtils;
         this.userService = userService;
-        this.authenticationInformationRetriever = authenticationInformationRetriever;
         this.response = response;
-
-        this.updateProfileOnView = Optional.ofNullable(configService.getConfigResponse()).map(ConfigResponse::getConfig).map(IdolFindConfig::getUiCustomization).map(UiCustomization::getProfile)
-                .map(ProfileOptions::getUpdateProfileOnView).orElse(false);
-
     }
 
     @Override
@@ -89,13 +71,6 @@ class IdolViewController extends ViewController<IdolViewRequest, String, AciErro
         final String urlPrefix,
         final String subDocRef
     ) {
-        if (updateProfileOnView && part == ViewingPart.DOCUMENT) {
-            final CommunityPrincipal principal = authenticationInformationRetriever.getPrincipal();
-            if (principal != null) {
-                userService.profileUser(principal.getName(), reference);
-            }
-        }
-
         try {
             super.viewDocument(reference, index, highlightExpressions, part, urlPrefix, subDocRef,
                     response);

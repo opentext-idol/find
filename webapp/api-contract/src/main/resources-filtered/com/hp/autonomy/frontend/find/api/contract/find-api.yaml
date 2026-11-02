@@ -65,6 +65,8 @@ paths:
     $ref: "idol/view.yaml#/pathItems/viewStaticContentPromotion"
   /api/public/profile/terms:
     $ref: "idol/profile.yaml#/pathItems/profileTerms"
+  /api/public/profile/viewDocument:
+    $ref: "idol/profile.yaml#/pathItems/profileViewDocument"
   /api/public/user/search:
     $ref: "idol/users.yaml#/pathItems/searchUsers"
   /api/public/user/related-to-search:

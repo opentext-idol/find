@@ -30,6 +30,23 @@ pathItems:
               schema:
                 $ref: "#/components/schemas/Profiles"
 
+  profileViewDocument:
+    post:
+      summary: Update the current user's profile to record viewing a document
+      operationId: updateProfileViewDocument
+      tags:
+        - profile
+      parameters:
+        - name: reference
+          in: query
+          description: Reference of the document viewed
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Profile updated
+
 components:
 
   schemas:

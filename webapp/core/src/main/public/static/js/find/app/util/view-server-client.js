@@ -4,20 +4,33 @@ const databaseNameResolver = require('find/app/util/database-name-resolver');
 
 module.exports = {
         /**
-         * Get the view document URL for a document in a text index.
+         * Update the current user's profile to record viewing a document in a text index, and get the view document URL
+         * for the document.
+         *
          * @param {String} model
          * @param {Boolean} highlightExpressions
          * @param {Boolean} original Whether to retrieve the original file (skip conversion to HTML)
          * @return {String}
          */
         getHref: function(model, highlightExpressions, original) {
+            const reference = model.get('reference');
+
+            // update profile
+            const queryString = $.param({ reference });
+            $.ajax('/api/public/profile/viewDocument?' + queryString, {
+                method: 'POST',
+                error: function (xhr, status, message) {
+                    console.error('Error updating profile on view document: ' + status + ' ' + message);
+                }
+            });
+
             const commonParams = {
                 index: databaseNameResolver.resolveDatabaseNameForDocumentModel(model),
                 highlightExpressions: highlightExpressions || null
             };
 
             return 'api/public/view/viewDocument?' + $.param(_.defaults({
-                reference: model.get('reference'),
+                reference,
                 part: original ? 'ORIGINAL' : 'DOCUMENT',
                 // relative to DOCUMENT API call
                 urlPrefix: 'viewDocument?' + $.param(_.defaults({
