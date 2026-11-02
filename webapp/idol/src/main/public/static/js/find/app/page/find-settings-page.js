@@ -47,6 +47,7 @@ module.exports = SettingsPage.extend({
                         securityTypesUrl: this.urlRoot + 'securitytypes',
                         template: dropdownTemplate,
                         title: i18n['settings.community.title'],
+                        ModelConstructor: CommunityWidget.Model,
                         strings: _.extend(this.serverStrings(), {
                             fetchSecurityTypes: i18n['settings.community.login.fetchTypes'],
                             iconClass: '',

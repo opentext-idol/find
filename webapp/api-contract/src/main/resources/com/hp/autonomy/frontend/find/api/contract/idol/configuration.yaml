@@ -88,7 +88,7 @@ pathItems:
                 $ref: "#/components/schemas/ConfigResponseBody"
 
   securityTypes:
-    get:
+    post:
       summary: List the security types an IDOL Community server offers
       operationId: getSecurityTypes
       tags:

@@ -12,21 +12,31 @@
  * information contained herein is subject to change without notice.
  */
 
+const _ = require('underscore');
 const CommunityWidget = require('settings/js/widgets/community-widget');
+const SecurityTypesModel = require('settings/js/models/security-types-model');
 const widgetTemplate = require('find/templates/app/page/settings/widget.html');
 const serverTemplate = require('find/templates/app/page/settings/server-widget.html');
 const aciTemplate = require('find/templates/app/page/settings/aci-widget.html');
-const _ = require('underscore');
 
 module.exports = CommunityWidget.extend({
-        className: 'panel-group',
-        controlGroupClass: 'form-group',
-        formControlClass: 'form-control',
-        errorClass: 'has-error',
-        successClass: 'has-success',
+    className: 'panel-group',
+    controlGroupClass: 'form-group',
+    formControlClass: 'form-control',
+    errorClass: 'has-error',
+    successClass: 'has-success',
 
-        aciTemplate: _.template(aciTemplate),
-        serverTemplate: _.template(serverTemplate),
-        widgetTemplate: _.template(widgetTemplate)
-    });
+    aciTemplate: _.template(aciTemplate),
+    serverTemplate: _.template(serverTemplate),
+    widgetTemplate: _.template(widgetTemplate)
+});
 
+module.exports.Model = SecurityTypesModel.extend({
+
+    fetch: function(options) {
+        return SecurityTypesModel.prototype.fetch.call(this, _.extend({
+            method: 'POST'
+        }, options));
+    }
+
+});

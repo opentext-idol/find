@@ -34,7 +34,7 @@
     "hp-autonomy-js-parametric-refinement": "github:opentext-idol/js-parametric-refinement#3.0.0",
     "hp-autonomy-js-whatever": "github:opentext-idol/jsWhatever#3.2.1",
     "hp-autonomy-login-page": "github:opentext-idol/login-page#3.0.1",
-    "hp-autonomy-settings-page": "github:opentext-idol/settings-page#2.0.1",
+    "hp-autonomy-settings-page": "github:opentext-idol/settings-page#2.0.2",
     "hp-autonomy-sunburst": "github:opentext-idol/sunburst#3.0.0",
     "hp-autonomy-topic-map": "github:opentext-idol/topic-map#2.0.0",
     "html2canvas": "niklasvh/html2canvas#0.4.1",
