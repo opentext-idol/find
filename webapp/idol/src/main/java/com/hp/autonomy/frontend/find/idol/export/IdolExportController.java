@@ -16,7 +16,6 @@ package com.hp.autonomy.frontend.find.idol.export;
 
 import com.autonomy.aci.client.services.AciErrorException;
 import com.hp.autonomy.frontend.configuration.ConfigFileService;
-import com.hp.autonomy.frontend.configuration.ConfigResponse;
 import com.hp.autonomy.frontend.find.core.export.ExportController;
 import com.hp.autonomy.frontend.find.core.export.service.ExportFormat;
 import com.hp.autonomy.frontend.find.core.export.service.ExportServiceFactory;
@@ -36,8 +35,7 @@ import java.util.Optional;
 abstract class IdolExportController extends ExportController<IdolQueryRequest, AciErrorException> {
 
     private final IdolDocumentsService documentsService;
-
-    private final int stateTokenMaxResults;
+    private final ConfigFileService<IdolFindConfig> configService;
 
     protected IdolExportController(final RequestMapper<IdolQueryRequest> requestMapper,
                                    final ControllerUtils controllerUtils,
@@ -46,9 +44,11 @@ abstract class IdolExportController extends ExportController<IdolQueryRequest, A
                                    final ConfigFileService<IdolFindConfig> configService) {
         super(requestMapper, controllerUtils, exportServiceFactory);
         this.documentsService = documentsService;
+        this.configService = configService;
+    }
 
-        this.stateTokenMaxResults = Optional.ofNullable(configService.getConfigResponse())
-                .map(ConfigResponse::getConfig)
+    private int getStateTokenMaxResults() {
+        return Optional.ofNullable(configService.getConfig())
                 .map(IdolFindConfig::getExportStoreStateMaxResults)
                 // maximum allowed value for config MaxValue
                 .orElse(1_000_000);
@@ -58,7 +58,7 @@ abstract class IdolExportController extends ExportController<IdolQueryRequest, A
     protected void export(final OutputStream outputStream,
                           final IdolQueryRequest queryRequest,
                           final Collection<String> selectedFieldNames) throws AciErrorException, IOException {
-        final int maxResults = Math.min(queryRequest.getMaxResults(), this.stateTokenMaxResults);
+        final int maxResults = Math.min(queryRequest.getMaxResults(), getStateTokenMaxResults());
 
         final StateTokenAndResultCount stateTokenAndResultCount = documentsService.getStateTokenAndResultCount(
                 queryRequest.getQueryRestrictions(), maxResults, queryRequest.getQueryType(), false);
@@ -72,6 +72,6 @@ abstract class IdolExportController extends ExportController<IdolQueryRequest, A
         final ExportFormat exportFormat = getExportFormat();
         final PlatformDataExportService<IdolQueryRequest, AciErrorException> exportService = exportServiceFactory.getPlatformDataExportService(exportFormat)
                 .orElseThrow(() -> new UnsupportedOperationException("Query result export not supported for format " + exportFormat.name()));
-        exportService.exportQueryResults(outputStream, queryRequestWithStateToken, exportFormat, selectedFieldNames, Math.min(stateTokenAndResultCount.getResultCount(), this.stateTokenMaxResults));
+        exportService.exportQueryResults(outputStream, queryRequestWithStateToken, exportFormat, selectedFieldNames, Math.min(stateTokenAndResultCount.getResultCount(), getStateTokenMaxResults()));
     }
 }

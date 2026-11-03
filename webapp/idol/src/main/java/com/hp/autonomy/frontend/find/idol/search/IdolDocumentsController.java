@@ -16,7 +16,6 @@ package com.hp.autonomy.frontend.find.idol.search;
 
 import com.autonomy.aci.client.services.AciErrorException;
 import com.hp.autonomy.frontend.configuration.ConfigFileService;
-import com.hp.autonomy.frontend.configuration.ConfigResponse;
 import com.hp.autonomy.frontend.configuration.ConfigService;
 import com.hp.autonomy.frontend.configuration.authentication.CommunityPrincipal;
 import com.hp.autonomy.frontend.find.core.search.DocumentsController;
@@ -46,7 +45,6 @@ import java.util.stream.Collectors;
 class IdolDocumentsController extends DocumentsController<IdolQueryRequest, IdolSuggestRequest, IdolGetContentRequest, String, IdolQueryRestrictions, IdolGetContentRequestIndex, IdolSearchResult, AciErrorException> implements SearchApi {
 
     private final ConfigService<IdolFindConfig> configService;
-    private final Integer documentSummaryMaxLength;
     private final UserService userService;
     private final AuthenticationInformationRetriever<?, CommunityPrincipal> authenticationInformationRetriever;
 
@@ -62,11 +60,6 @@ class IdolDocumentsController extends DocumentsController<IdolQueryRequest, Idol
                                    final AuthenticationInformationRetriever<?, CommunityPrincipal> authenticationInformationRetriever, UserService userService) {
         super(documentsService, queryRestrictionsBuilderFactory, queryRequestBuilderFactory, suggestRequestBuilderFactory, getContentRequestBuilderFactory, getContentRequestIndexBuilderFactory);
         this.configService = configService;
-
-        this.documentSummaryMaxLength = Optional.ofNullable(configService.getConfigResponse())
-                .map(ConfigResponse::getConfig)
-                .map(IdolFindConfig::getDocumentSummaryMaxLength)
-                .orElse(null);
 
         this.userService = userService;
         this.authenticationInformationRetriever = authenticationInformationRetriever;
@@ -207,7 +200,9 @@ class IdolDocumentsController extends DocumentsController<IdolQueryRequest, Idol
 
     @Override
     protected Integer getMaxSummaryCharacters() {
-        return this.documentSummaryMaxLength;
+        return Optional.ofNullable(configService.getConfig())
+                .map(IdolFindConfig::getDocumentSummaryMaxLength)
+                .orElse(null);
     }
 
     protected String getReferenceField() {

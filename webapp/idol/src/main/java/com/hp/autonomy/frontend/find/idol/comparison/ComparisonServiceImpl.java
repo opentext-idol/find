@@ -16,7 +16,6 @@ package com.hp.autonomy.frontend.find.idol.comparison;
 
 import com.autonomy.aci.client.services.AciErrorException;
 import com.hp.autonomy.frontend.configuration.ConfigFileService;
-import com.hp.autonomy.frontend.configuration.ConfigResponse;
 import com.hp.autonomy.frontend.find.idol.api.model.ComparisonStateTokens;
 import com.hp.autonomy.frontend.find.idol.configuration.IdolFindConfig;
 import com.hp.autonomy.searchcomponents.core.search.QueryRequest;
@@ -38,8 +37,6 @@ public class ComparisonServiceImpl implements ComparisonService<IdolSearchResult
     private final ObjectFactory<IdolQueryRestrictionsBuilder> queryRestrictionsBuilderFactory;
     private final ObjectFactory<IdolQueryRequestBuilder> queryRequestBuilderFactory;
     private final ConfigFileService<IdolFindConfig> configService;
-    private final int stateTokenMaxResults;
-    private final Integer documentSummaryMaxLength;
 
     @Autowired
     public ComparisonServiceImpl(
@@ -52,15 +49,6 @@ public class ComparisonServiceImpl implements ComparisonService<IdolSearchResult
         this.queryRestrictionsBuilderFactory = queryRestrictionsBuilderFactory;
         this.queryRequestBuilderFactory = queryRequestBuilderFactory;
         this.configService = configService;
-        this.stateTokenMaxResults = Optional.ofNullable(configService.getConfigResponse())
-                .map(ConfigResponse::getConfig)
-                .map(IdolFindConfig::getComparisonStoreStateMaxResults)
-                // maximum allowed value for config MaxValue
-                .orElse(1_000_000);
-        this.documentSummaryMaxLength = Optional.ofNullable(configService.getConfigResponse())
-                .map(ConfigResponse::getConfig)
-                .map(IdolFindConfig::getDocumentSummaryMaxLength)
-                .orElse(null);
     }
 
     private Documents<IdolSearchResult> getEmptyResults() {
@@ -76,12 +64,15 @@ public class ComparisonServiceImpl implements ComparisonService<IdolSearchResult
                 .stateDontMatchId(secondQueryStateToken)
                 .build();
 
-        return documentsService.getStateToken(queryRestrictions, stateTokenMaxResults, QueryRequest.QueryType.MODIFIED, false);
+        return documentsService.getStateToken(queryRestrictions, getStateTokenMaxResults(), QueryRequest.QueryType.MODIFIED, false);
     }
 
     @Override
     public int getStateTokenMaxResults() {
-        return stateTokenMaxResults;
+        return Optional.ofNullable(configService.getConfig())
+                .map(IdolFindConfig::getComparisonStoreStateMaxResults)
+                // maximum allowed value for config MaxValue
+                .orElse(1_000_000);
     }
 
     @Override
@@ -107,6 +98,10 @@ public class ComparisonServiceImpl implements ComparisonService<IdolSearchResult
                 .stateMatchIds(stateMatchIds)
                 .stateDontMatchIds(stateDontMatchIds)
                 .build();
+
+        final Integer documentSummaryMaxLength = Optional.ofNullable(configService.getConfig())
+                .map(IdolFindConfig::getDocumentSummaryMaxLength)
+                .orElse(null);
 
         final IdolQueryRequest queryRequest = queryRequestBuilderFactory.getObject()
                 .queryRestrictions(queryRestrictions)

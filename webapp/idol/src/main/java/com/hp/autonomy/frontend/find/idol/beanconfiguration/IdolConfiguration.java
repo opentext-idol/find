@@ -149,11 +149,10 @@ public class IdolConfiguration {
         final ConfigService<IdolFindConfig> configService,
         final AciService aciService
     ) {
-        final ThemeTrackerConfig conf = configService.getConfig().getThemeTracker();
-
         return new AbstractConfigurableAciService(aciService) {
             @Override
             public AciServerDetails getServerDetails() {
+                final ThemeTrackerConfig conf = configService.getConfig().getThemeTracker();
                 return conf.getCategory().toAciServerDetails();
             }
         };
