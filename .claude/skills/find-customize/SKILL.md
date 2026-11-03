@@ -7,13 +7,13 @@ description: Start here for broad requests to tailor, customise or "make OpenTex
 
 | To change | Skill | Where the change lives | Applied by |
 |---|---|---|---|
-| Field names, filters and their order, hidden filters, sort options, result tabs, message of the day | **find-fields-and-filters** | `config.json` | Find restart |
+| Field names, filters and their order, hidden filters, sort options, result tabs, message of the day | **find-fields-and-filters** | `config.json` | config reload |
 | How each result or the preview panel looks; images in results | **find-result-templates** | `customization/templates.json` + `templates/*.handlebars` | reload |
 | Dashboards and the saved searches behind them | **find-dashboard** | `customization/dashboards.json` + saved searches via API | reload |
 | Logos, highlight colours | **find-branding** | admin API; `customization/style.json` | immediate; reload |
 | Check what a user actually sees | **find-ui-check** | | |
 
-All files are in the Find home directory (`-Didol.find.home`). "Reload" = `POST /api/admin/customization/config/reload` as a FindAdmin user.
+All files are in the Find home directory (`-Didol.find.home`). "Reload" = `POST /api/admin/customization/config/reload` as a FindAdmin user; it re-reads `customization/*.json` (dashboards, templates, applications, style). "Config reload" = `POST /api/admin/config/config/reload` as a FindAdmin user; it re-reads `config.json`. Each answers 204 when done and 500 (with the reason in Find's log) if a file is invalid; neither needs a restart.
 
 `config.json` has a JSON schema documenting every property, shipped inside Find: `unzip -p find.war WEB-INF/classes/config.schema.json` (in a Find source checkout: `webapp/idol/src/main/resources/config.schema.json`). Check key names and allowed values there before editing — Find ignores keys it doesn't recognise. The `customization/*.json` files have no schema; the skills above describe their shape.
 

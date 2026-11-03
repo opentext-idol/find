@@ -123,6 +123,8 @@ paths:
     $ref: "idol/comparison.yaml#/pathItems/comparisonResults"
   /api/admin/config/config:
     $ref: "idol/configuration.yaml#/pathItems/config"
+  /api/admin/config/config/reload:
+    $ref: "idol/configuration.yaml#/pathItems/configReload"
   /api/admin/config/securitytypes:
     $ref: "idol/configuration.yaml#/pathItems/securityTypes"
   /api/admin/config/config-validation:

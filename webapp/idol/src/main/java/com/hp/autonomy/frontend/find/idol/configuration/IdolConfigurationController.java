@@ -15,8 +15,8 @@
 package com.hp.autonomy.frontend.find.idol.configuration;
 
 import com.autonomy.aci.client.transport.AciServerDetails;
+import com.hp.autonomy.frontend.configuration.BaseConfigFileService;
 import com.hp.autonomy.frontend.configuration.ConfigException;
-import com.hp.autonomy.frontend.configuration.ConfigFileService;
 import com.hp.autonomy.frontend.configuration.LoginTypes;
 import com.hp.autonomy.frontend.configuration.aci.CommunityService;
 import com.hp.autonomy.frontend.configuration.validation.ConfigValidationException;
@@ -40,10 +40,10 @@ import java.util.stream.Collectors;
 @Slf4j
 public class IdolConfigurationController implements ConfigurationApi {
     private final CommunityService communityService;
-    private final ConfigFileService<IdolFindConfig> configService;
+    private final BaseConfigFileService<IdolFindConfig> configService;
 
     @Autowired
-    public IdolConfigurationController(final CommunityService communityService, final ConfigFileService<IdolFindConfig> configService) {
+    public IdolConfigurationController(final CommunityService communityService, final BaseConfigFileService<IdolFindConfig> configService) {
         this.communityService = communityService;
         this.configService = configService;
     }
@@ -51,6 +51,20 @@ public class IdolConfigurationController implements ConfigurationApi {
     @Override
     public ResponseEntity<Object> getConfig() {
         return ResponseEntity.ok(configService.getConfigResponse());
+    }
+
+    @Override
+    public ResponseEntity<Void> reloadConfig() {
+        log.info(Markers.AUDIT, "REQUESTED RELOAD CONFIGURATION");
+
+        try {
+            configService.init();
+        } catch (final Exception e) {
+            throw new RuntimeException("Failed to reload configuration", e);
+        }
+
+        log.info(Markers.AUDIT, "RELOADED CONFIGURATION");
+        return ResponseEntity.noContent().build();
     }
 
     @Override

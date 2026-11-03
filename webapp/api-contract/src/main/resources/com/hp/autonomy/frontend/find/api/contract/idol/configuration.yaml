@@ -87,6 +87,22 @@ pathItems:
               schema:
                 $ref: "#/components/schemas/ConfigResponseBody"
 
+  configReload:
+    post:
+      summary: Reload the main configuration file
+      operationId: reloadConfig
+      tags:
+        - configuration
+      responses:
+        '204':
+          description: Configuration reloaded
+        '500':
+          description: Configuration is invalid or could not be read
+          content:
+            text/html:
+              schema:
+                type: string
+
   securityTypes:
     post:
       summary: List the security types an IDOL Community server offers

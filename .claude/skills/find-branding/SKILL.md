@@ -65,7 +65,7 @@ The start page's banner photo, the OpenText wordmark at the bottom of the start 
 
 ## Message of the day
 
-`"messageOfTheDay": {"message": "Spring sale: 20% off tents"}` in `config.json` (shown in the top bar). Needs a Find restart (find-fields-and-filters skill, "Apply").
+`"messageOfTheDay": {"message": "Spring sale: 20% off tents"}` in `config.json` (shown in the top bar). Needs a config reload, `POST $F/api/admin/config/config/reload` (find-fields-and-filters skill, "Apply").
 
 ## Done means (collect this evidence)
 

@@ -71,9 +71,10 @@ jq '.["$defs"].viewConfig' config.schema.json                                 # 
 ```
 Read it before inventing a key: it gives the exact name, type and allowed values of each property, and which ones a feature needs. Find itself does not validate against it, so an unknown or misspelled key is silently ignored rather than reported. If a JSON Schema validator is available (e.g. `pipx run check-jsonschema --schemafile config.schema.json config.json`), run it after editing; otherwise check the keys against the schema by hand.
 
-Point Find at the backend servers in either of two ways:
+Point Find at the backend servers in any of these ways:
 - **Settings page:** log in with the default login, fill in each server, click **Test Connection**, then **Save Changes**.
-- **`config.json` directly:** stop Find, edit, start it again. Most `config.json` changes need a restart.
+- **`config.json` directly:** edit it, then `POST $F/api/admin/config/config/reload` (as the default login before the switch to Community, a FindAdmin user after) to apply it without a restart: 204 = applied, 500 = invalid (Find's log says why, and the previous config stays in use). Don't delete `config.json` and reload: a missing file is replaced with a fresh default config, including a new generated admin login.
+- **Through the API:** `POST $F/api/admin/config/config` with `{"config": {…}}` validates, saves and applies a whole config (406 with the reasons if rejected). To test one without saving it, post the bare config object to `POST $F/api/admin/config/config-validation`: each server section comes back with `valid` true or false (the same checks as **Test Connection**).
 
 | `config.json` | Value |
 |---|---|
@@ -135,6 +136,6 @@ Then look at the UI as each kind of user. The find-ui-check skill does this head
 - **Users can log in but see nothing to search:** no databases selected (a blank "filters applied" chip), or Content has no data. Keep the Databases filter enabled so users can fix the selection.
 - **New users can't log in:** missing the `FindUser` role. Find doesn't create roles.
 - **Changes don't show:**
-  - `config.json` edits need a restart;
+  - `config.json` edits need `POST /api/admin/config/config/reload` as a FindAdmin user (or a restart);
   - `customization/*.json` edits need `/api/admin/customization/config/reload` as a FindAdmin user;
   - stylesheets are cached by browsers for an hour.

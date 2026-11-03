@@ -7,9 +7,9 @@ description: Change how OpenText Find shows each search result or the document p
 
 ## Rules (read first)
 
-1. **Templates use `fieldsInfo` ids, not raw field names.** Every field a template reads must be defined in `config.json` `fieldsInfo` (find-fields-and-filters skill); adding one there needs a Find restart. For the shape of a `fieldsInfo` entry, see Find's own JSON schema for `config.json`: `unzip -p find.war WEB-INF/classes/config.schema.json | jq '.["$defs"].fieldInfo'` (in a Find source checkout: `webapp/idol/src/main/resources/config.schema.json`).
+1. **Templates use `fieldsInfo` ids, not raw field names.** Every field a template reads must be defined in `config.json` `fieldsInfo` (find-fields-and-filters skill); adding one there needs a config reload (`POST /api/admin/config/config/reload`). For the shape of a `fieldsInfo` entry, see Find's own JSON schema for `config.json`: `unzip -p find.war WEB-INF/classes/config.schema.json | jq '.["$defs"].fieldInfo'` (in a Find source checkout: `webapp/idol/src/main/resources/config.schema.json`).
 2. **Back up** `customization/templates.json` before editing; keep it valid JSON.
-3. **Template changes need a reload** (as a FindAdmin user), not a restart. Field changes in `config.json` need a restart.
+3. **Template changes need a reload** (as a FindAdmin user), not a restart. Field changes in `config.json` need a config reload (`POST /api/admin/config/config/reload`).
 4. **Passwords:** read them from the credentials file into a variable; never print them.
 
 ## Files
@@ -68,11 +68,11 @@ Keep the outer `default-result-container`, the `document-selected-indicator` and
 
 ## Steps
 
-1. Make sure every id the template uses is in `fieldsInfo` (restart Find if you added any).
+1. Make sure every id the template uses is in `fieldsInfo` (config reload if you added any).
 2. Write the template file and the `templates.json` entry; validate the JSON.
 3. Reload: `POST $F/api/admin/customization/config/reload` as a FindAdmin user (answers 204; Find's `logs/server.log` shows "Reloading customization component").
 
-**Images only, no template:** map the image URL field to the built-in `thumbnailUrl` id in `fieldsInfo` (`"thumbnailUrl": {"names": ["IMAGE_URL"], …}`). Find's default template shows it next to each result. Restart Find.
+**Images only, no template:** map the image URL field to the built-in `thumbnailUrl` id in `fieldsInfo` (`"thumbnailUrl": {"names": ["IMAGE_URL"], …}`). Find's default template shows it next to each result. Config reload.
 
 Log in and keep the session cookie:
 ```

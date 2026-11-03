@@ -5,7 +5,7 @@ description: Make OpenText Find's search page fit a dataset - friendly field dis
 
 # Find: fields, filters, sorting and result tabs
 
-Everything here is in Find's `config.json` (in the Find home directory, set by `-Didol.find.home`). **Changes need a Find restart.**
+Everything here is in Find's `config.json` (in the Find home directory, set by `-Didol.find.home`). **Apply changes with a config reload** (`POST /api/admin/config/config/reload` as a FindAdmin user), not a restart — see Apply.
 
 ## Rules (read first)
 
@@ -80,7 +80,16 @@ Other `uiCustomization` keys worth knowing: `filterOrder` (order of the sidebar 
 ## Apply
 
 1. Back up, edit, validate the JSON.
-2. Restart Find: find the Java process by the port Find listens on (`ss -ltnpH 'sport = :<find port>'`), note its full command line (`/proc/<pid>/cmdline`), stop it, wait for that PID to exit, start it again with the same command line, and wait for `APPLICATION STARTED` in its log (20–60 s).
+2. Reload `config.json` from disk, logged in as a FindAdmin user:
+   ```
+   curl -s -b admin-jar.txt -X POST -o reload.html -w '%{http_code}\n' $F/api/admin/config/config/reload
+   #   204 = reloaded; Find's logs/server.log shows "RELOADED CONFIGURATION"
+   #   500 = config.json is invalid or unreadable: reload.html and the log say why, and Find keeps running on the previous config
+   ```
+   (`admin-jar.txt` is a session cookie from `/authenticate` as a user with the FindAdmin role, as in "Done means" below.) The reload takes effect for new requests straight away; reload the browser page to see it.
+3. Only if the reload API isn't available (an older Find, which answers 404 or 405), restart Find instead: find the Java process by the port Find listens on (`ss -ltnpH 'sport = :<find port>'`), note its full command line (`/proc/<pid>/cmdline`), stop it, wait for that PID to exit, start it again with the same command line, and wait for `APPLICATION STARTED` in its log (20–60 s).
+
+To check a candidate config without saving it, post it to `POST $F/api/admin/config/config-validation` (body: the whole `config.json` object). Each server section comes back with `valid` true or false. This checks the server connections; it does not check `uiCustomization` or `fieldsInfo` keys against the schema (rule 5). `POST $F/api/admin/config/config` with `{"config": {…}}` validates, saves and applies a config in one step; for the edits in this skill, editing the file and reloading is simpler.
 
 ## Done means (collect this evidence)
 
@@ -91,7 +100,7 @@ PW=$(sed -n 's/^user=viewer password=\([^ ]*\).*/\1/p' credentials.txt)     # ad
 curl -s -c jar.txt -o /dev/null -w '%{http_code} %{redirect_url}\n' --data-urlencode username=viewer --data-urlencode "password=$PW" $F/authenticate
 #   302 to /public = logged in
 ```
-1. **Find loaded your settings:** `GET $F/public/` (with `-b jar.txt`) contains the client config as JSON in `<script … id="config-json">`; its `uiCustomization`, `fieldsInfo`-derived names and sort options match what you wrote. If they don't, Find didn't restart or the JSON is invalid (check its log).
+1. **Find loaded your settings:** `GET $F/public/` (with `-b jar.txt`) contains the client config as JSON in `<script … id="config-json">`; its `uiCustomization`, `fieldsInfo`-derived names and sort options match what you wrote. If they don't, the reload didn't happen or failed, or a key is misspelled (check the reload status and Find's log).
 2. **Sorting works:** `GET $F/api/public/search/query-text-index/results?text=*&indexes=<DB>&start=1&max_results=5&summary=context&auto_correct=false&sort=PRICE_GBP:numberincreasing` returns documents in that order (the `sort` parameter takes the raw sort string, not the option name).
 3. **Fields reach the results:** each document's `fieldMap` in that reply has your `fieldsInfo` ids (keys come back **lower-cased**: `instock`, not `inStock`).
 4. **Filters have values:** `GET $F/api/public/parametric/values?fieldNames=CATEGORY&databases=<DB>&queryText=*&maxValues=10` (`databases` is required). The counts Find shows are **estimates**: Find asks Content with `Predict=true`, so they can be higher than Content's exact counts (`GetQueryTagValues … &predict=false`). This is expected behaviour. Numeric fields (e.g. a year) show as a range histogram, not a list of values.
