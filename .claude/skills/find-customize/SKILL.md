@@ -13,7 +13,7 @@ description: Start here for broad requests to tailor, customise or "make OpenTex
 | Logos, highlight colours | **find-branding** | admin API; `customization/style.json` | immediate; reload |
 | Check what a user actually sees | **find-ui-check** | | |
 
-All files are in the Find home directory (`-Didol.find.home`). "Reload" = `GET /api/admin/customization/config/reload` as a FindAdmin user.
+All files are in the Find home directory (`-Didol.find.home`). "Reload" = `POST /api/admin/customization/config/reload` as a FindAdmin user.
 
 `config.json` has a JSON schema documenting every property, shipped inside Find: `unzip -p find.war WEB-INF/classes/config.schema.json` (in a Find source checkout: `webapp/idol/src/main/resources/config.schema.json`). Check key names and allowed values there before editing — Find ignores keys it doesn't recognise. The `customization/*.json` files have no schema; the skills above describe their shape.
 

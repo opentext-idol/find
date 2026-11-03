@@ -70,7 +70,7 @@ Keep the outer `default-result-container`, the `document-selected-indicator` and
 
 1. Make sure every id the template uses is in `fieldsInfo` (restart Find if you added any).
 2. Write the template file and the `templates.json` entry; validate the JSON.
-3. Reload: `GET $F/api/admin/customization/config/reload` as a FindAdmin user (answers with a redirect; Find's `logs/server.log` shows "Reloading customization component").
+3. Reload: `POST $F/api/admin/customization/config/reload` as a FindAdmin user (answers 204; Find's `logs/server.log` shows "Reloading customization component").
 
 **Images only, no template:** map the image URL field to the built-in `thumbnailUrl` id in `fieldsInfo` (`"thumbnailUrl": {"names": ["IMAGE_URL"], …}`). Find's default template shows it next to each result. Restart Find.
 

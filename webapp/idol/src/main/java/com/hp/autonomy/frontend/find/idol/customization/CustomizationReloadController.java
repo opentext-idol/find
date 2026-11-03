@@ -31,13 +31,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.net.URI;
 import java.util.Collection;
-import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Controller
 @Slf4j
@@ -73,20 +68,7 @@ public class CustomizationReloadController implements CustomizationReloadApi {
             }
         }
 
-        // Prevents a situation where we could have two adjacent slashes in a URL contcatenated
-        // from the server context path and the APP_PATH
-        final List<String> pathElements = Stream.of(
-            (contextPath + FindController.APP_PATH).split("/")
-        ).filter(s -> !s.isEmpty()).collect(Collectors.toList());
-
-        final String redirect = "/" + String.join("/", pathElements);
-        try {
-            response.sendRedirect(redirect);
-        } catch (final IOException e) {
-            throw new UncheckedIOException(e);
-        }
-        // tell Spring the request has already been handled
-        return null;
+        return ResponseEntity.noContent().build();
     }
 
     @ExceptionHandler(Exception.class)

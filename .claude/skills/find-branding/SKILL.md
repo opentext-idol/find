@@ -57,7 +57,7 @@ The names in the last call are the uploaded file names.
 - `termHighlightColor`/`termHighlightBackground` are plain CSS colour values. **No extra quotes inside the strings**: Find copies the value into the CSS as-is, so `"'#FDE7D0'"` produces an invalid rule that browsers drop.
 - `variables` lets you set **any** LESS variable the stylesheet uses, not just colours (e.g. fonts, spacing, sizes) — anything the `.less` files reference, including ones Find ships with as well as ones added to a customised stylesheet build. Keys must not clash with Find's built-in LESS variable names (e.g. `termHighlightColor`, `staticResourcesPath`) or config generation fails.
 - `simpleVariables` is **deprecated**: it still works (keys are prefixed with `USER_CUSTOM_` so they never clash), but prefer `variables` for new configuration.
-- Reload: `GET $F/api/admin/customization/config/reload` (answers with a redirect).
+- Reload: `POST $F/api/admin/customization/config/reload` (answers 204).
 
 ## Not covered by these settings
 

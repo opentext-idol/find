@@ -158,7 +158,7 @@ pathItems:
                 $ref: "#/components/schemas/ValidationResults"
 
   customizationConfigReload:
-    get:
+    post:
       summary: Reload all customisations
       description: |
         Reloads configuration for dashboards, templates, applications, and style.
@@ -166,8 +166,8 @@ pathItems:
       tags:
         - customizationReload
       responses:
-        '302':
-          description: Customisation reloaded; redirect to the application root
+        '204':
+          description: Customisation reloaded
         '500':
           description: A component failed to reload; the response is an HTML error page
           content:

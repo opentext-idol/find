@@ -89,7 +89,7 @@ Field settings take **raw Content field names** (Find turns them into `{id, disp
 
 ## 4. Check, then reload
 
-Before reloading: the file parses as JSON; every type is in the table; every data widget's id is one of your saved searches; every widget fits in the grid without overlapping. Then reload: `GET $F/api/admin/customization/config/reload` (FindAdmin; answers with a redirect).
+Before reloading: the file parses as JSON; every type is in the table; every data widget's id is one of your saved searches; every widget fits in the grid without overlapping. Then reload: `POST $F/api/admin/customization/config/reload` (FindAdmin; answers 204).
 
 Dashboards are shown to FindBI users only (`enableDashboards` option), at `/public/dashboards/<Dashboard Name>` and in the side menu.
 

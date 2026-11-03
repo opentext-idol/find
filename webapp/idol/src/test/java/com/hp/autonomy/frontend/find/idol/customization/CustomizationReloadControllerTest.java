@@ -17,20 +17,20 @@ package com.hp.autonomy.frontend.find.idol.customization;
 import com.hp.autonomy.frontend.find.core.customization.ReloadableCustomizationComponent;
 import com.hp.autonomy.frontend.find.core.customization.style.CssGenerationException;
 import com.hp.autonomy.frontend.find.core.web.ControllerUtils;
-import com.hp.autonomy.frontend.find.core.web.FindController;
 import jakarta.servlet.http.HttpServletResponse;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 
 import java.util.ArrayList;
 import java.util.Collection;
 
 import static org.hamcrest.CoreMatchers.containsString;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.fail;
+import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -47,7 +47,6 @@ public class CustomizationReloadControllerTest {
 
     @Before
     public void setUp() throws Exception {
-        doNothing().when(response).sendRedirect(FindController.APP_PATH);
         doNothing().when(reloadable1).reload();
         doNothing().when(reloadable2).reload();
         Collection<ReloadableCustomizationComponent> reloadableCustomizationComponents = new ArrayList<>();
@@ -57,16 +56,11 @@ public class CustomizationReloadControllerTest {
     }
 
     @Test
-    public void testReloadConfigCallsThroughToReloadMethods() throws Exception {
-        controller.reloadCustomizationConfig();
+    public void testReloadConfig() throws Exception {
+        final ResponseEntity<Void> res = controller.reloadCustomizationConfig();
         verify(reloadable1, times(1)).reload();
         verify(reloadable2, times(1)).reload();
-    }
-
-    @Test
-    public void testReloadConfigRedirectsToApplicationRoot() throws Exception {
-        controller.reloadCustomizationConfig();
-        verify(response, times(1)).sendRedirect(FindController.APP_PATH);
+        assertEquals(HttpStatus.NO_CONTENT, res.getStatusCode());
     }
 
     @Test
