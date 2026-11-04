@@ -59,12 +59,14 @@ components:
       type: object
       properties:
         id:
+          description: Field name
           type: string
         displayName:
           type: string
         type:
           $ref: "../common/types.yaml#/components/schemas/FieldTypeParam"
         totalValues:
+          description: Number of unique field values stored
           type: integer
           format: int64
         min:

@@ -47,7 +47,6 @@ pathItems:
         - $ref: "#/components/parameters/AssetTypePath"
       responses:
         '200':
-          description: Names of the stored assets
           content:
             application/json:
               schema:
@@ -127,12 +126,6 @@ pathItems:
             application/json:
               schema:
                 $ref: "#/components/schemas/Status"
-        '409':
-          description: An asset with that name already exists; use PUT to overwrite
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Status"
         '415':
           description: The uploaded file is missing, or is not an image
           content:
@@ -185,7 +178,6 @@ pathItems:
       tags:
         - customizationAdmin
       requestBody:
-        description: The configuration to store
         required: true
         content:
           application/json:
@@ -208,7 +200,6 @@ components:
     AssetTypePath:
       name: type
       in: path
-      description: Which customization asset slot to operate on
       required: true
       schema:
         $ref: "#/components/schemas/AssetType"
@@ -227,12 +218,16 @@ components:
       description: |
         Which customization asset slot an asset belongs to.
 
-        - `BIG_LOGO`: the logo shown on the login and splash pages
+        - `BIG_LOGO`: the logo shown on the splash page
         - `SMALL_LOGO`: the logo shown in the application header
+        - `SPLASH_FOOTER_LOGO`: the logo shown at the bottom of the splash page
+        - `LOGIN_LOGO`: the logo shown on the login page
       type: string
       enum:
         - BIG_LOGO
         - SMALL_LOGO
+        - SPLASH_FOOTER_LOGO
+        - LOGIN_LOGO
 
     Status:
       description: The outcome of an asset operation
@@ -245,7 +240,7 @@ components:
         - SUCCESS
 
     AssetsResponse:
-      description: The stored assets of one type
+      description: A collection of stored assets
       type: object
       required:
         - assetNames

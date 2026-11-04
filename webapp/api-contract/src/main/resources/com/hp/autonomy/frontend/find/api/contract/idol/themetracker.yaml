@@ -126,6 +126,7 @@ components:
         jobName:
           type: string
         numDocs:
+          description: Number of documents in the cluster
           type: integer
           format: int32
         fromDate:

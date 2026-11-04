@@ -231,7 +231,7 @@ components:
           type: string
 
     FindConfig:
-      description: A Find server configuration, i.e. config.json
+      description: A Find server configuration, i.e. config.json - see also config.schema.json
       type: object
       additionalProperties: true
 

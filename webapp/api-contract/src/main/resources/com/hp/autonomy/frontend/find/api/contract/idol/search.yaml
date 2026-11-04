@@ -88,7 +88,7 @@ pathItems:
             default: true
         - name: min_score
           in: query
-          description: Minimum IDOL relevance score a document must have to be returned
+          description: Minimum percentage relevance score a document must have to be returned
           required: false
           schema:
             type: integer
@@ -204,7 +204,7 @@ pathItems:
             default: true
         - name: min_score
           in: query
-          description: Minimum IDOL relevance score a document must have to be returned
+          description: Minimum percentage relevance score a document must have to be returned
           required: false
           schema:
             type: integer
@@ -329,7 +329,7 @@ pathItems:
             default: true
         - name: min_score
           in: query
-          description: Minimum IDOL relevance score a document must have to be returned
+          description: Minimum percentage relevance score a document must have to be returned
           required: false
           schema:
             type: integer
@@ -389,7 +389,7 @@ pathItems:
             format: date-time
         - name: minScore
           in: query
-          description: Minimum IDOL relevance score a document must have to be considered
+          description: Minimum percentage relevance score a document must have to be returned
           required: false
           schema:
             type: integer
@@ -505,12 +505,13 @@ components:
             type: string
 
     ExpansionRule:
-      description: An expansion rule applied to the query
+      description: How the query text was expanded when performing the query
       type: object
       properties:
         reference:
           type: string
         type:
+          description: IDOL text expansion type, e.g. Autocomplete, Fuzzy
           type: string
 
     SearchResult:
@@ -526,21 +527,26 @@ components:
         title:
           type: string
         summary:
+          description: Summarised document text
           type: string
         date:
+          description: Document's designated date (meaning is data-specific)
           type: string
           format: date-time
         weight:
+          description: Percentage relevance score of the document to the query
           type: number
           format: double
         qmsId:
-          description: Identifier of the QMS promotion that produced this result
+          description: Identifier of the QMS promotion that affected the document's search result placement
           type: string
         promotionName:
+          description: Name of the QMS promotion that affected the document's search result placement
           type: string
         promotionCategory:
           $ref: "#/components/schemas/PromotionCategory"
         intentRankedHit:
+          description: Whether the document ranking was affected by intent-based ranking
           type: boolean
         fieldMap:
           description: Fields of the document, keyed by field identifier
@@ -562,12 +568,14 @@ components:
       type: object
       properties:
         id:
+          description: Field name
           type: string
         displayName:
           type: string
         type:
           $ref: "../common/types.yaml#/components/schemas/FieldTypeParam"
         advanced:
+          description: Whether the field is hidden by default
           type: boolean
         values:
           type: array
@@ -600,15 +608,19 @@ components:
         text:
           type: string
         occurrences:
+          description: Number of occurrences of the concept across all matched documents
           type: integer
           format: int32
         docsWithPhrase:
+          description: Number of documents containing the entire concept phrase
           type: integer
           format: int32
         docsWithAllTerms:
+          description: Number of documents containing all the individual terms of the concept phrase
           type: integer
           format: int32
         cluster:
+          description: Cluster ID for grouping similar concepts
           type: integer
           format: int32
         ids:
@@ -633,13 +645,17 @@ components:
           type: integer
           format: int64
         sections:
+          description: Total number of document sections across all documents
           type: integer
           format: int64
         internal:
+          description: An internal database is only used when explicitly queried
           type: boolean
         readonly:
           type: boolean
         expiryAction:
+          description: What happens to documents expired in this database
           type: string
         expiryHours:
+          description: How often the document expiry process runs
           type: string

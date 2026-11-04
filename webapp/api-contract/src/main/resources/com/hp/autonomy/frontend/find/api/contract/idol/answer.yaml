@@ -169,7 +169,7 @@ pathItems:
       responses:
         '200':
           description: |
-            `true` if the conversation was ended, `false` if it was already over or unknown.
+            `true` if the conversation was ended, `false` if it was already over or sessionId is invalid.
           content:
             application/json:
               schema:
@@ -208,8 +208,10 @@ components:
           description: Answer Server system that produced the answer
           type: string
         answerType:
+          description: The system type that produced the answer
           type: string
         interpretation:
+          description: How the question was interpreted
           type: string
         metadata:
           $ref: "#/components/schemas/AskMetadataMap"
@@ -265,10 +267,13 @@ components:
           description: Identifier, matched against the `facts` document field
           type: string
         entityCode:
+          description: Fact Bank code for the entity the fact is about
           type: string
         entityName:
+          description: Display name of the entity the fact is about
           type: string
         sentence:
+          description: The fact statement
           type: array
           items:
             type: string
@@ -283,16 +288,19 @@ components:
       type: object
       properties:
         name:
+          description: Display name
           type: string
         code:
-          description: Identifier of the property in the extraction schema
+          description: Fact Bank property code for the property itself
           type: string
         value:
+          description: Display value
           type: string
         valueCode:
-          description: Identifier of the value in the extraction schema
+          description: Fact Bank property code for the property value
           type: string
         valueType:
+          description: For example, 'entity' or 'time'
           type: string
         qualifier:
           description: Qualifiers narrowing the property, such as a time or place
@@ -305,14 +313,18 @@ components:
       type: object
       properties:
         name:
+          description: Display name
           type: string
         code:
+          description: Fact Bank property code for the property itself
           type: string
         value:
           type: string
         valueCode:
+          description: Fact Bank property code for the property value
           type: string
         valueType:
+          description: For example, 'entity' or 'time'
           type: string
 
     DocumentFact:
@@ -345,7 +357,7 @@ components:
           items:
             $ref: "#/components/schemas/ConversePrompt"
         sessionId:
-          description: Session ID to used to continue the conversation
+          description: Session ID to use to continue the conversation
           type: string
 
     ConversePrompt:

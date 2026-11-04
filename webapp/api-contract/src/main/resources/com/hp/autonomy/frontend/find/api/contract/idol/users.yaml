@@ -125,7 +125,7 @@ components:
     User:
       description: |
         Details of a Community user.  Which fields are populated depends on the
-        `relatedUsers` configuration.
+        `relatedUsers` configuration.  This object is based on the result on an IDOL `UserRead` action
       type: object
       properties:
         uid:

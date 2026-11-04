@@ -18,15 +18,15 @@ pathItems:
     get:
       summary: View a document
       description: |
-        Retrieve a document or HTML render for a document.
+        Retrieve a document file or HTML render.
 
-        The response media type is chosen at request time::
+        The response media type depends on the request:
 
           - `part=DOCUMENT` and `part=SUBDOCUMENT` return `text/html`
           - `part=ORIGINAL` returns `application/octet-stream` together with a
             `Content-Disposition` header whose filename is derived from the document reference
 
-        Appropriate `Content-Security-Policy` is set on this API.
+        Appropriate `Content-Security-Policy` is set on the response.
 
         Errors are rendered as an HTML error page rather than a JSON error.
       operationId: viewDocument
@@ -48,7 +48,7 @@ pathItems:
             type: string
         - name: highlightExpressions
           in: query
-          description: IDOL highlight expression applied to the rendered HTML
+          description: Terms to highlight in the rendered HTML (for `part=DOCUMENT` and `part=SUBDOCUMENT`)
           required: false
           schema:
             type: string
@@ -66,7 +66,7 @@ pathItems:
             type: string
         - name: subDocRef
           in: query
-          description: Reference of a sub-document within the document
+          description: Reference of a sub-document within the document (for `part=SUBDOCUMENT`)
           required: false
           schema:
             type: string

@@ -22,9 +22,11 @@ components:
       type: object
       properties:
         id:
+          description: Unique identifier the search is stored under
           type: integer
           format: int64
         title:
+          description: User-provided search name
           type: string
         canEdit:
           description: Whether the current user may modify this search
@@ -36,14 +38,21 @@ components:
           type: string
           format: date-time
         minDate:
-          description: Earliest document date the search is restricted to
+          description: |
+            Earliest document date the search is restricted to.
+            
+            Only respected if `dateRange` is CUSTOM.
           type: string
           format: date-time
         maxDate:
-          description: Latest document date the search is restricted to
+          description: |
+            Latest document date the search is restricted to.
+            
+            Only respected if `dateRange` is CUSTOM.
           type: string
           format: date-time
         minScore:
+          description: Minimum percentage relevance score for document results
           type: integer
           format: int32
         documentSelectionIsWhitelist:
@@ -95,7 +104,11 @@ components:
           type: string
 
     DateRange:
-      description: Named relative date range the search is restricted to
+      description: |
+        Named relative date range the search is restricted to.
+        
+        - CUSTOM: Respect the `minDate` and `maxDate` properties.
+        - NEW: Only include documents dated since the search was created or last updated.
       type: string
       enum:
         - CUSTOM
@@ -177,7 +190,12 @@ components:
         field:
           type: string
         json:
-          description: The shape definition, as a JSON string
+          description: |
+            The shape definition, as a JSON string.
+            
+            This is an array of shapes.  Each shape has a `type` ('circle' or 'polygon'), shape-specific properties
+            (`center`, `radius`, `points`), `spatial` (e.g. 'intersect', 'contains', 'within'), and `NOT` to negate the
+            shape.
           type: string
 
     DocumentSelection:

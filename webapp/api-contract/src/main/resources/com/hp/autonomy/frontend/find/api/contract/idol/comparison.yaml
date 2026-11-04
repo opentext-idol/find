@@ -149,26 +149,33 @@ components:
       type: object
       properties:
         queryText:
+          description: Restrict to documents matching the query terms
           type: string
         fieldText:
           description: IDOL field text expression restricting the results
           type: string
         databases:
+          description: Restrict to documents in these databases
           type: array
           items:
             type: string
         minDate:
+          description: Restrict to documents with a date at or before this instant
           type: string
           format: date-time
         maxDate:
+          description: Restrict to documents with a date at or after this instant
           type: string
           format: date-time
         minScore:
+          description: Minimum percentage relevance score a document must have to be returned
           type: integer
           format: int32
         anyLanguage:
+          description: Return documents of any language, not just the query language
           type: boolean
         languageType:
+          description: Treat documents without a language as being in this language
           type: string
         stateMatchIds:
           description: State tokens the results must appear in

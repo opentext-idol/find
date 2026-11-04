@@ -26,7 +26,7 @@ pathItems:
         - $ref: "#/components/parameters/SearchId"
         - name: username
           in: query
-          description: Restrict to the share with this user, if any
+          description: Restrict to searches share with this user
           required: false
           schema:
             type: string
@@ -253,12 +253,14 @@ components:
         savedSearch:
           $ref: "../common/saved-search-types.yaml#/components/schemas/SavedSearch"
         canEdit:
-          description: Whether the recipient may modify the search
+          description: Whether the user can modify the search
           type: boolean
         sharedDate:
+          description: When the share was created
           type: string
           format: date-time
         modifiedDate:
+          description: When the share was last modified
           type: string
           format: date-time
 
@@ -271,8 +273,10 @@ components:
         savedSearch:
           $ref: "../common/saved-search-types.yaml#/components/schemas/SavedSearch"
         sharedDate:
+          description: When the share was created
           type: string
           format: date-time
         modifiedDate:
+          description: When the share was last modified
           type: string
           format: date-time
