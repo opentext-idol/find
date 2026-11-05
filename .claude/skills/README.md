@@ -33,4 +33,4 @@ Each skill is a folder with a `SKILL.md` file. Claude Code loads them automatica
 
 ## Prerequisites
 
-Most of the skills need a running IDOL environment. Set up the components with `idol-component-setup`, then Find with `find-setup`. The `find-*` customisation skills need a running Find with data in Content.
+Most of the skills need a running IDOL environment. Set up the components with `idol-component-setup`, then Find with `find-setup`. `find.war` comes from the Find product zip, or can be built from this repository with Docker using `dev-build-docker/`. The `find-*` customisation skills need a running Find with data in Content.

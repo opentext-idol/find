@@ -61,7 +61,7 @@ The names in the last call are the uploaded file names.
 
 ## Not covered by these settings
 
-The start page's banner photo, the OpenText wordmark at the bottom of the start page, and the browser tab title and icon are part of Find's build, not its customization settings. Say so if asked to change them; don't edit files inside `find.war`.
+The browser tab title and icon are part of Find's build, not its customization settings. Say so if asked to change them; don't edit files inside `find.war`. Changing them means a source change and a rebuilt Find (`dev-build-docker/`, see find-setup); ask before going down that route.
 
 ## Message of the day
 

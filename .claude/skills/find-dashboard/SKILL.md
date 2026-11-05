@@ -69,7 +69,7 @@ To add a dashboard to an existing file, append another object to the `dashboards
 
 **Layout:** `width` × `height` on the dashboard is a grid; each widget's `x`, `y`, `width`, `height` are **grid cells, not pixels**. The grid stretches to fill the browser window, so more rows make every cell shorter. Widgets must fit inside the grid and not overlap. Results lists **hide items that don't fully fit** their cell: give them at least 2 rows (a 1-row list can show nothing).
 
-**Results-list items can't be styled:** the dashboard list uses its own built-in item layout (title, thumbnail, summary), not the `templates.json` result template, and nothing in `customization/` changes it. Changing it means a code change and a rebuilt Find (no build-and-deploy skill is available yet); ask before going down that route.
+**Results-list items can't be styled:** the dashboard list uses its own built-in item layout (title, thumbnail, summary), not the `templates.json` result template, and nothing in `customization/` changes it. Changing it means a code change and a rebuilt Find (build with `dev-build-docker/`, then redeploy as in find-setup); ask before going down that route.
 
 **Widget types** (case-sensitive) and their `widgetSettings`:
 

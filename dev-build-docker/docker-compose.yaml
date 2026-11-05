@@ -1,0 +1,39 @@
+services:
+
+  find:
+    image: dev/frontend/find-build:latest
+    build:
+      context: .
+      args:
+        UID: ${UID:-1000}
+    volumes:
+      - ../webapp/:/find/
+      # ensure missing host paths error instead of creating empty root-owned directories
+      - type: bind
+        source: ${MAVEN_CONFIG:-${HOME}/.m2}
+        target: /home/find/.m2/
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${MAVEN_SETTINGS:-${MAVEN_CONFIG:-${HOME}/.m2}/settings.xml}
+        target: /home/find/.m2/settings.xml
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${MAVEN_CACHE:-${MAVEN_CONFIG:-${HOME}/.m2}/repository}
+        target: /home/find/.m2/repository/
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${NPM_CONFIG:-${HOME}/.npmrc}
+        target: /home/find/.npmrc
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${NPM_CACHE:-${HOME}/.npm}
+        target: /home/find/.npm/
+        bind:
+          create_host_path: false
+    command: ${COMMAND:-mvn -Dmaven.repo.local=/home/find/.m2/repository ${MAVEN_COMMAND:-clean install -pl on-prem-dist -am -DskipTests -Ddocker.skip}}
+    environment:
+      - MAVEN_CONFIG=/home/find/.m2

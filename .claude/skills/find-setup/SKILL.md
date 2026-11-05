@@ -1,6 +1,6 @@
 ---
 name: find-setup
-description: How to deploy OpenText Find (the Knowledge Discovery search UI, a Java web app) on top of IDOL components. Covers prerequisites (Content, Community + Agentstore, View, Java 17), running find.war as a process or a Linux/Windows service, the Find home directory, wiring config.json or the Settings page to the backend servers, Community login, the FindUser/FindBI/FindAdmin roles and users, and end-to-end checks. Use when asked to install, deploy or connect Find, or when users can't log in or search in Find.
+description: How to deploy OpenText Find (the Knowledge Discovery search UI, a Java web app) on top of IDOL components. Covers prerequisites (Content, Community + Agentstore, View, Java 17), building find.war from source with Docker (dev-build-docker/), running find.war as a process or a Linux/Windows service, the Find home directory, wiring config.json or the Settings page to the backend servers, Community login, the FindUser/FindBI/FindAdmin roles and users, and end-to-end checks. Use when asked to install, deploy or connect Find, or when users can't log in or search in Find.
 ---
 
 # Setting up Find
@@ -18,6 +18,12 @@ Find is `find.war`, a self-contained Spring Boot web application. It doesn't ind
 | Optional: QMS, Statistics Server, Answer Server, … | promotions, statistics, answers | those features stay off |
 
 The Find zip contains only `find.war` and service templates. Community, View and the others come in separate product zips. If they're missing, say so and ask for them before proceeding.
+
+Without a Find zip, or to run a patched Find, build `find.war` from this repository with `dev-build-docker/` (needs only Docker, no local Java, Maven or npm): from that directory run:
+- **Linux / macOS:** `UID=$(id -u) GID=$(id -g) docker compose up --build`, so build output on the host is owned by the calling user.
+- **Windows:** `docker compose up --build`. The `UID`/`GID` prefix is shell syntax that PowerShell and cmd don't support, and Docker Desktop doesn't apply Linux ownership to Windows bind mounts, so the defaults are fine. If `HOME` isn't set, set `MAVEN_CONFIG` to `%USERPROFILE%\.m2`.
+
+The output is `webapp/idol/target/find.war`, plus the distribution zip in `webapp/on-prem-dist/target/`. See `dev-build-docker/README.md` for the Maven settings and repository it mounts and how to change the Maven goals (`MAVEN_COMMAND`).
 
 **Before starting Find, check all of these answer `GetStatus` with SUCCESS and `GetLicenseInfo` with `validlicense` true:** Content, the Agentstore, Community and View. Community must be connected to both Content (`[DataDre]`) and the Agentstore (`[AgentDre]`). Its `application.log` must not keep repeating "could not establish connection with Agent DRE". Commenting out Community's Agentstore link is not a valid configuration: install and start an Agentstore instead (idol-component-setup checklist).
 
@@ -127,7 +133,7 @@ Then look at the UI as each kind of user. The find-ui-check skill does this head
 
 - **Load data:** idol-index.
 - **Tailor the UI** to the data: find-customize says which skill does what (find-fields-and-filters, find-result-templates, find-dashboard, find-branding).
-- **Build a patched Find:** not covered by a skill yet.
+- **Build a patched Find:** change the source under `webapp/`, rebuild with `dev-build-docker/` (section 1), then stop Find, replace `find.war` with `webapp/idol/target/find.war` and start it again. The Find home directory is kept.
 - **Look up a setting:** `config.schema.json` inside `find.war` (§3) for `config.json` itself; the Find and IDOL product documentation (HTML help shipped in the `*_Documentation.zip` files) for everything else.
 
 ## Common issues
