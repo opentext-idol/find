@@ -18,13 +18,16 @@ import com.hp.autonomy.frontend.find.core.test.AbstractFindIT;
 import org.junit.Test;
 import org.springframework.http.MediaType;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 public class IdolTemplatesControllerIT extends AbstractFindIT {
     @Test
     public void getTemplates() throws Exception {
-        mockMvc.perform(get("/customization/result-templates"))
+        mockMvc.perform(
+                get("/api/public/customization/result-templates")
+                        .with(authentication(userAuth())))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$").isMap());

@@ -84,6 +84,6 @@ curl -s -c jar.txt -o /dev/null -w '%{http_code} %{redirect_url}\n' --data-urlen
 
 ## Done means (collect this evidence)
 
-1. `GET $F/customization/result-templates` lists your template file(s).
+1. `GET $F/api/public/customization/result-templates` lists your template file(s).
 2. A search that hits the triggering database returns documents whose `fieldMap` has every id the template uses: `GET $F/api/public/search/query-text-index/results?text=<term>&indexes=<DB>&start=1&max_results=3&summary=context&auto_correct=false` (`fieldMap` keys are lower-cased ids).
 3. **A screenshot of a search page** (find-ui-check skill), opened and checked: the cards show the template's values (e.g. the price and rating), not Find's default card. Pick a search term that only matches the triggering database, so its results are on the first page.

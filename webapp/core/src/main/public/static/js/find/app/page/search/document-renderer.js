@@ -156,7 +156,7 @@ function DocumentRenderer(configuration) {
         withField: withFieldHelper
     });
 
-    this.loadPromise = $.get('customization/result-templates')
+    this.loadPromise = $.get('api/public/customization/result-templates')
         .done(function(templateFiles) {
             this.templates = _.chain([
                     {defaultTemplate: defaultResultTemplate, key: 'searchResult'},

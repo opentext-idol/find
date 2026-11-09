@@ -46,7 +46,7 @@ Window size matters for dashboards: they scale to the window. Test a realistic s
 |---|---|
 | Any change | No console errors or exceptions; no `/api/` or `/customization/` response ≥ 400 |
 | `config.json` (fields, filters, sorting, tabs) | The sidebar filter list and their display names; the sort menu; the result tabs. Repeat as a FindUser-only user |
-| Templates | Result cards show the template's fields (e.g. "Directed by"); `/customization/result-templates` lists the files |
+| Templates | Result cards show the template's fields (e.g. "Directed by"); `/api/public/customization/result-templates` lists the files |
 | Dashboards | Every widget shows data. Results-list widgets hide items that don't fit, so count the rendered titles: `JSON.stringify([...document.querySelectorAll('.results-list')].map(e=>[...e.querySelectorAll('h4')].map(h=>h.innerText).filter(Boolean)))` |
 | Highlight colours | Highlighted terms exist (`document.querySelectorAll('.search-text').length`) and `getComputedStyle(document.querySelector('.search-text')).backgroundColor` is the new colour |
 | Logos | Visible in the screenshot; `/api/public/customization/logo/*/current` returned 200 |

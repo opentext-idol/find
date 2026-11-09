@@ -47,7 +47,7 @@ paths:
     $ref: "core/stats.yaml#/pathItems/stats"
   /api/public/map/proxy:
     $ref: "core/map.yaml#/pathItems/mapProxy"
-  /customization/result-templates:
+  /api/public/customization/result-templates:
     $ref: "core/templates.yaml#/pathItems/resultTemplates"
   /customization/style/{fileName}:
     $ref: "core/style.yaml#/pathItems/styleSheet"

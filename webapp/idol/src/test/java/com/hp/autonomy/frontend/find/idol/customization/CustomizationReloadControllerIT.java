@@ -37,7 +37,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @Slf4j
@@ -124,10 +124,9 @@ public class CustomizationReloadControllerIT extends AbstractFindIT {
 
     private void triggerConfigReload() throws Exception {
         mockMvc.perform(
-            get("/api/admin/customization" +
+            post("/api/admin/customization" +
                     "/config/reload")
                 .with(authentication(adminAuth())))
-            .andExpect(status().isFound())
-            .andExpect(redirectedUrl(FindController.APP_PATH));
+            .andExpect(status().isNoContent());
     }
 }
