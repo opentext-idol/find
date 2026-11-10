@@ -58,12 +58,6 @@ pathItems:
           required: true
           schema:
             $ref: "#/components/schemas/ViewingPart"
-        - name: urlPrefix
-          in: query
-          description: For HTML viewing, a prefix to apply to embedded links
-          required: false
-          schema:
-            type: string
         - name: subDocRef
           in: query
           description: Reference of a sub-document within the document (for `part=SUBDOCUMENT`)

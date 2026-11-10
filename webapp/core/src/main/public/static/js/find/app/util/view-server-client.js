@@ -31,11 +31,7 @@ module.exports = {
 
             return 'api/public/view/viewDocument?' + $.param(_.defaults({
                 reference,
-                part: original ? 'ORIGINAL' : 'DOCUMENT',
-                // relative to DOCUMENT API call
-                urlPrefix: 'viewDocument?' + $.param(_.defaults({
-                    part: 'SUBDOCUMENT'
-                }, commonParams))
+                part: original ? 'ORIGINAL' : 'DOCUMENT'
             }, commonParams), true);
         },
 

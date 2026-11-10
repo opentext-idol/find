@@ -24,6 +24,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.beans.factory.ObjectFactory;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -71,11 +72,54 @@ public class IdolViewControllerTest extends AbstractViewControllerTest<IdolViewC
 
     @Test
     public void testViewDocument() throws Exception {
-        assertNull(viewController.viewDocument(getSampleDatabase(), ViewingPart.DOCUMENT,
-            "SomeReference", null, null, null));
+        assertNull(viewController.viewDocument(
+                getSampleDatabase(), ViewingPart.DOCUMENT, "SomeReference", null, null));
 
         verify(idolViewServerService).viewDocument(any(), any(OutputStream.class));
+        Mockito.verify(viewRequestBuilder).urlPrefix(
+                "viewDocument?part=SUBDOCUMENT&index=SomeDatabase&subDocRef=");
         assertEquals("text/html", response.getContentType());
+    }
+
+    @Test
+    public void testViewDocument_originalPart() throws Exception {
+        assertNull(viewController.viewDocument(
+                getSampleDatabase(), ViewingPart.ORIGINAL, "SomeReference", null, null));
+
+        verify(idolViewServerService).viewDocument(any(), any(OutputStream.class));
+        Mockito.verify(viewRequestBuilder).urlPrefix(null);
+        assertEquals("application/octet-stream", response.getContentType());
+    }
+
+    @Test
+    public void testViewDocument_subdocumentPart() throws Exception {
+        assertNull(viewController.viewDocument(
+                getSampleDatabase(), ViewingPart.SUBDOCUMENT, "SomeReference", null, "SomeSubDocRef"));
+
+        verify(idolViewServerService).viewDocument(any(), any(OutputStream.class));
+        Mockito.verify(viewRequestBuilder).urlPrefix(
+                "viewDocument?part=SUBDOCUMENT&index=SomeDatabase&subDocRef=");
+        assertEquals("text/html", response.getContentType());
+    }
+
+    @Test
+    public void testViewDocument_highlightExpression() throws Exception {
+        assertNull(viewController.viewDocument(
+                getSampleDatabase(), ViewingPart.DOCUMENT, "SomeReference", "term", null));
+
+        Mockito.verify(viewRequestBuilder).urlPrefix("" +
+                "viewDocument?part=SUBDOCUMENT&index=SomeDatabase" +
+                "&highlightExpressions=term&subDocRef=");
+    }
+
+    @Test
+    public void testViewDocument_urlPrefixEncoding() throws Exception {
+        assertNull(viewController.viewDocument(
+                "Some Database&More", ViewingPart.DOCUMENT, "SomeReference", "foo bar&baz", null));
+
+        Mockito.verify(viewRequestBuilder).urlPrefix("" +
+                "viewDocument?part=SUBDOCUMENT&index=Some+Database%26More" +
+                "&highlightExpressions=foo+bar%26baz&subDocRef=");
     }
 
     @Test

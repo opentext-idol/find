@@ -39,6 +39,8 @@ import org.springframework.web.servlet.ModelAndView;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 @Controller
 @Slf4j
@@ -68,12 +70,27 @@ class IdolViewController extends ViewController<IdolViewRequest, String, AciErro
         final ViewingPart part,
         final String reference,
         final String highlightExpressions,
-        final String urlPrefix,
         final String subDocRef
     ) {
+        final String urlPrefix;
+        if (part == ViewingPart.ORIGINAL) {
+            urlPrefix = null;
+        } else {
+            // relative to this API call
+            final StringBuilder urlPrefixBuilder = new StringBuilder("viewDocument?part=SUBDOCUMENT");
+            urlPrefixBuilder.append("&index=");
+            urlPrefixBuilder.append(URLEncoder.encode(index, StandardCharsets.UTF_8));
+            if (highlightExpressions != null) {
+                urlPrefixBuilder.append("&highlightExpressions=");
+                urlPrefixBuilder.append(URLEncoder.encode(highlightExpressions, StandardCharsets.UTF_8));
+            }
+            urlPrefixBuilder.append("&subDocRef=");
+            urlPrefix = urlPrefixBuilder.toString();
+        }
+
+
         try {
-            super.viewDocument(reference, index, highlightExpressions, part, urlPrefix, subDocRef,
-                    response);
+            super.viewDocument(reference, index, highlightExpressions, part, urlPrefix, subDocRef, response);
         } catch (final IOException e) {
             throw new UncheckedIOException(e);
         }

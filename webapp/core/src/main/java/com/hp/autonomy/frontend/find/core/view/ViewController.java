@@ -24,8 +24,6 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Paths;
 
 public abstract class ViewController<R extends ViewRequest<S>, S extends Serializable, E extends Exception> {
@@ -77,9 +75,7 @@ public abstract class ViewController<R extends ViewRequest<S>, S extends Seriali
                 .database(database)
                 .highlightExpression(highlightExpression)
                 .part(part)
-                .urlPrefix(urlPrefix == null ? null : urlPrefix +
-                        // viewserver doesn't propagate urlprefix to sub-sub-documents
-                        "&urlPrefix=" + URLEncoder.encode(urlPrefix, StandardCharsets.UTF_8) + "&subDocRef=")
+                .urlPrefix(urlPrefix)
                 .subDocRef(subDocRef)
                 .build();
         viewServerService.viewDocument(request, response.getOutputStream());
