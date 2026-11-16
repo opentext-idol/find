@@ -17,5 +17,6 @@ const selectLocale = require('js-whatever/js/select-locale');
 // Locales resolve at build time. To add one, create the directory and add a line here.
 module.exports = selectLocale({
     root: function() { return require('find/idol/nls/root/snapshots'); },
-    'en-gb': function() { return require('find/idol/nls/en-gb/snapshots'); }
+    'en-gb': function() { return require('find/idol/nls/en-gb/snapshots'); },
+    'fr': function() { return require('find/idol/nls/fr-fr/snapshots'); }
 });
