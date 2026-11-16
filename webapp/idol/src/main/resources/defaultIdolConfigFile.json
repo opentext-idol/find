@@ -83,7 +83,9 @@
         "ANSWERSERVER"
       ]
     },
-    "enabled": false
+    "enabled": false,
+    "systemNames": [],
+    "conversationSystemName": null
   },
   "communityAgentStore": {
     "enabled": false,
@@ -118,7 +120,10 @@
           "ANSWERSERVER"
         ]
       },
-      "enabled": false
+      "enabled": false,
+      "systemNames": [],
+      "conversationSystemName": null,
+      "absWeight": false
     },
     "answerServerDatabaseMatch": "Wikipedia",
     "answerServerContentField": "DRECONTENT",
@@ -132,7 +137,11 @@
       "protocol": "HTTPS",
       "host": "localhost",
       "port": 80,
-      "basePath": "/WebApi/api"
+      "basePath": "/WebApi/api",
+      "credentials": {
+        "username": null,
+        "password": null
+      }
     }
   },
   "nifi": {
@@ -141,7 +150,8 @@
       "protocol": "HTTP",
       "host": "localhost",
       "port": 10000
-    }
+    },
+    "listAction": "listactions"
   },
   "savedSearches": {
     "pollForUpdates": true,
@@ -165,6 +175,7 @@
         "displayName": "DefaultLocation",
         "latitudeField": "latitude",
         "longitudeField": "longitude",
+        "geoindexField": null,
         "iconName": "hp-record",
         "iconColor": "white",
         "markerColor": "blue"
@@ -173,7 +184,8 @@
   },
   "messageOfTheDay": {
     "message": null,
-    "status": "text-info"
+    "status": "text-info",
+    "cssClass": null
   },
   "trending" : {
     "dateField" : "AUTN_DATE",
@@ -200,7 +212,11 @@
   },
   "export": {
     "powerpoint": {
-      "templateFile": ""
+      "templateFile": "",
+      "marginTop": 0,
+      "marginLeft": 0,
+      "marginRight": 0,
+      "marginBottom": 0
     }
   },
   "mmap": {
@@ -332,6 +348,9 @@
   "minScore": 0,
   "topicMapMaxResults": 1000,
   "documentSummaryMaxLength": 250,
+  "storedStateField": null,
+  "comparisonStoreStateMaxResults": 1000000,
+  "exportStoreStateMaxResults": 1000000,
   "idolFieldPathNormalizerXMLPrefixes": ["DOCUMENTS"],
   "fieldsInfo": {
     "contentType": {
