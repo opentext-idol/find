@@ -1,28 +1,13 @@
-# Compiling and Running Find
+# Compiling and running Find
 
-## Basics
-
-- [[Building Find]]
-- [[Running a Development Copy of Find]]
-- [[Running a Production Copy of Find]]
-- [[Find Java System Properties]]
-
-## Advanced
-- [[Understanding the Code Structure]]
-- [[Vagrant]]
-- [[JetBrains IntelliJ IDEA]]
-
-# Configuring Find for IDOL
-
-- [[Configuring Find for IDOL]]
-- [[Find User Roles]]
-
-# Configuring Find for HavenOnDemand
-
-- [[Configuring Find for Haven OnDemand]]
+- [[Building Find]] - how to get the code and compile a copy of Find
+- [[Running a development copy of Find]] - how to test your changes
+- [[Running a production copy of Find]] - how to deploy your changed version of Find
 
 # Modifying Find
 
-- [[Changing the logo]]
-- [[Custom Document Templates]]
+- [[Changing logos]]
 - [[Translating Find]]
+- [[Understanding the code]] - info about what's going on under the surface
+- [[Creating widgets]]
+- [[Field usage]]

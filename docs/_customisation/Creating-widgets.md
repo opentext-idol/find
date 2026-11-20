@@ -1,8 +1,4 @@
----
-title: Creating Widgets
-layout: default
----
-# Creating a Widget
+# Creating widgets
 
 ## Introduction
 
@@ -14,7 +10,8 @@ interval, keep the display up-to-date if the content changes. A widget is a conf
 rendered on the dashboard grid as a [Backbone][backbone] View. Widgets can be configured using the `dashboards.json` 
 configuration file and can take a custom settings object.
 
-> **Note:** For more information on the configuration file, please see the Find Admin Guide.
+> **Note:** For more information on the configuration file, please see the
+> [Find Administration Guide](https://www.microfocus.com/documentation/idol/).
 
 ### Assumptions and Constraints
 
@@ -58,7 +55,7 @@ requested results, excess entries will be hidden.
 
 ## Widget Types
 
-HPE Find currently supports three types of widgets.
+OpenText Find currently supports three types of widgets.
  
 - [Standard Widget][StandardWidget]
 - [Updating Widget][UpdatingWidget] 
@@ -97,7 +94,7 @@ The Saved Search Widget is an extension of the [Updating Widget][UpdatingWidget]
 implements its own flavour of the `doUpdate()` function and will re-fetch the saved search data, which can then be 
 used to retrieve any additional information needed by the widget to update its display. For example, the 
 [Results List Widget][ResultsListWidget] relies on fetching the Document Collection, and the 
-[Topic Map Widget][topic-map] requires Related Concepts fetched by the Entity Collection.
+[Topic Map Widget][TopicMapWidget] requires Related Concepts fetched by the Entity Collection.
 
 > **Note:** A Saved Search can be either a Query or a Snapshot. As Snapshots do not change after creation, a widget 
 backed by a Snapshot will never update.
@@ -151,18 +148,18 @@ click handler is called when the user clicks the widget. As mentioned above, the
 non-interactive and must not depend on user click actions to be usable.
 
 The `onResize` function handles window resize events which should be overridden with logic that resizes or redraws the 
-widget. This funciton will be called automatically when the window is resized, and also when the sidebar is toggled.
+widget. This function will be called automatically when the window is resized, and also when the sidebar is toggled.
 
 The `onClick` method may be used to handle click functionality and will be called if the widget is clicked anywhere. 
 This will only be called if the `clickable` property is set to `true`.
 
-> **Note:** A Saved Search Widget already defines its own a click handler, which navigates the user to the underlying
+> **Note:** A Saved Search Widget already defines its own click handler, which navigates the user to the underlying
 Saved Search. Unless this behaviour is undesirable, do not override the `onClick` method when implementing a Saved
 Search Widget.
 
 The `onHide` method may be used to implement any commands a widget must execute when the user hides (e.g. leaves) 
 the dashboard. For example, the built-in Video Widget uses this function to stop the playback, so that the video does 
-not play in the background once the user had navigated away. There is no need to call `onHide()` yourself - it will be 
+not play in the background once the user has navigated away. There is no need to call `onHide()` yourself - it will be 
 called automatically by the dashboard page when necessary. 
 
 #### Widget Settings
@@ -240,14 +237,14 @@ cycle and displays this information to the user).
 
 #### Functions
 
-`doUpdate(done)` is the main update function that is called when the dashboard refreshes all of the widgets. The `done` 
-parameter is a callback that must be called when the widget has finished updating; if it is not called the 
-`TimeLastRefreshed` widget will not know that the update has finished and the loading spinner will not be hidden. This 
-function should re-fetch any data needed to render the widget and then update the UI accordingly. The loading spinner 
-is handled by the abstract view and, apart through calling `done()` at the end of an update, does not need to be 
-shown and hidden manually.
+`doUpdate(done, updateTracker)` is the main update function that is called when the dashboard refreshes all of the
+widgets. The `done` parameter is a callback that must be called when the widget has finished updating; if it is not 
+called the `TimeLastRefreshed` widget will not know that the update has finished and the loading spinner will not be 
+hidden. This function should re-fetch any data needed to render the widget and then update the UI accordingly. The 
+loading spinner is handled by the abstract view and, apart through calling `done()` at the end of an update, does not 
+need to be shown and hidden manually.
 
-`onCancelled` is called when the update had been cancelled for any reason. This function should cancel any pending 
+`onCancelled` is called when the update has been cancelled for any reason. This function should cancel any pending 
 requests made by the widget and resolve or remove any outstanding promises.
 
 #### Example
@@ -271,25 +268,25 @@ define([
         },
 
         render: function() {
-            Widget.prototype.render.apply(this);
+            UpdatingWidget.prototype.render.apply(this);
             // render some html greeting with a weather option.
             this.$content.html('Hello, ' + this.subject + '! The weather near you is: <span class="weather-description"></span>');
         },
 
-        doUpdate(done) {
+        doUpdate: function(done) {
             this.weatherService.getWeather({ // perform some fetch on the weather service.
                 success: function(weather) {
                     // display the weather inside the dedicated <span> element
                     this.$('.weather-description').html(weather);
                     done(); // call this to show that the update is complete
-                },
+                }.bind(this),
                 error: function() {
                     // Clear away the out-of-date weather
                     this.$('.weather-description').empty();
                     // Display error message
                     this.$('.weather-description').text('An error has occurred.');
                     done(); // call this to show that the update is complete
-                }
+                }.bind(this)
             })
         },
 
@@ -340,7 +337,7 @@ different format and is mainly used for internal purposes.
 `viewType` is the results view (List, Topic Map, Sunburst, etc.) that clicking the widget will navigate to. This 
 property is optional.
 
-### Example
+#### Example
 
 ```javascript
 define([
@@ -400,7 +397,7 @@ define([
 [topic-map]: ./topic-map.png
 [time-and-date]: ./time-and-date.png
 [results-list]: ./results-list.png
-[CurrentDateTimeWidget]:#current-time-and-date
+[CurrentDateTimeWidget]:#current-time-and-date-widget
 [ResultsListWidget]:#results-list-widget
 [StandardWidget]:#standard-widget
 [UpdatingWidget]:#updating-widget

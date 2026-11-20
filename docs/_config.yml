@@ -1,9 +1,0 @@
-repository: hpe-idol/find
-theme: jekyll-theme-tactile
-collections: 
-  customisation:
-    output: true
-  building:
-    output: true
-  configuration:
-    output: true
